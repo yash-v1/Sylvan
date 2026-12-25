@@ -1,0 +1,993 @@
+{
+  "species": [
+    {
+      "id": "helianthus-annuus",
+      "slug": "helianthus-annuus",
+      "common_name": "Common Sunflower",
+      "scientific_name": "Helianthus annuus",
+      "organism_group": "Flowering Plant",
+      "description": null,
+      "taxonomy": {
+        "kingdom": "Plantae",
+        "phylum": "Tracheophyta",
+        "class": "Magnoliopsida",
+        "order": "Asterales",
+        "family": "Asteraceae",
+        "genus": "Helianthus"
+      },
+      "habitat": "Grasslands, prairies, and cultivated open meadows",
+      "distribution": "Galápagos Islands, Caribbean, North America",
+      "ecological_role": "Primary producer providing nectar and pollen to diverse bees and butterflies; seeds feed granivorous birds.",
+      "conservation_status": null,
+      "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/98056702/medium.jpeg",
+      "image_attribution": "(c) Michelle W. （鍾偉瑋）, some rights reserved (CC BY)",
+      "gbif_taxon_key": 9206251,
+      "source_url": "https://www.gbif.org/species/9206251",
+      "communities": [
+        "pollinator-networks",
+        "grassland-biodiversity"
+      ]
+    },
+    {
+      "id": "asclepias-syriaca",
+      "slug": "asclepias-syriaca",
+      "common_name": "Common Milkweed",
+      "scientific_name": "Asclepias syriaca",
+      "organism_group": "Flowering Plant",
+      "description": null,
+      "taxonomy": {
+        "kingdom": "Plantae",
+        "phylum": "Tracheophyta",
+        "class": "Magnoliopsida",
+        "order": "Gentianales",
+        "family": "Apocynaceae",
+        "genus": "Asclepias"
+      },
+      "habitat": "Open fields, roadsides, and tallgrass prairies",
+      "distribution": "North America, Germany [I]; Switzerland [I]; Austria [I]; Czech Republic [I]; Slovakia [I]; Hungary [I]; Spain [I]; France [I]; Corsica [I]; Italy [I]; Slovenia [I]; Croatia [I]; Bosnia & Hercegovina [I]; Romania [I]; Bulgaria [I]; Lithuania [I]; Belarus [I]; Ukraine [I]; Crimea [I]; Bioko Isl. [Fernando Poo] [I]; Siberia [I] (Altay [I]); Uzbekistan [I]; Kyrgyzstan [I]; Northern Caucasus [I]; Transcaucasus [I]; Canada (Manitoba, New Brunswick, Nova Scotia, Ontario, Prince Edward Isl., Québec, Saskatchewan); USA (Alabama, Arkansas, Connecticut, District of Columbia, Delaware, Georgia, Iowa, Illinois, Indiana, Kansas, Kentucky, Louisiana, Massachusetts, Maryland, Maine, Michigan, Minnesota, Missouri, Mississippi, Montana, North Carolina, North Dakota, Nebraska, New Hampshire, New Jersey, New York, Ohio, Oklahoma, Oregon, Pennsylvania, Rhode Island, South Carolina, South Dakota, Tennessee, Texas, Virginia, Vermont, Wisconsin, West Virginia), Alabama, Altay, Arkansas",
+      "ecological_role": "Obligate larval host plant for Monarch butterflies and rich nectar source for native pollinators.",
+      "conservation_status": null,
+      "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/18764882/medium.jpg",
+      "image_attribution": "(c) Jason K., some rights reserved (CC BY-NC)",
+      "gbif_taxon_key": 3170247,
+      "source_url": "https://www.gbif.org/species/3170247",
+      "communities": [
+        "pollinator-networks",
+        "grassland-biodiversity"
+      ]
+    },
+    {
+      "id": "taraxacum-officinale",
+      "slug": "taraxacum-officinale",
+      "common_name": "Common Dandelion",
+      "scientific_name": "Taraxacum officinale",
+      "organism_group": "Flowering Plant",
+      "description": null,
+      "taxonomy": {
+        "kingdom": "Plantae",
+        "phylum": "Tracheophyta",
+        "class": "Magnoliopsida",
+        "order": "Asterales",
+        "family": "Asteraceae",
+        "genus": "Taraxacum"
+      },
+      "habitat": "Meadows, grasslands, and disturbed open ground",
+      "distribution": "Galápagos Islands, Saint Pierre and Miquelon, Guadeloupe, Tristan da Cunha, Caribbean",
+      "ecological_role": "Early-season pollen and nectar resource supporting emerging bees and hoverflies.",
+      "conservation_status": null,
+      "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/40586286/medium.jpeg",
+      "image_attribution": "(c) Syd Cannings, some rights reserved (CC BY)",
+      "gbif_taxon_key": 5394163,
+      "source_url": "https://www.gbif.org/species/5394163",
+      "communities": [
+        "pollinator-networks",
+        "grassland-biodiversity"
+      ]
+    },
+    {
+      "id": "lavandula-angustifolia",
+      "slug": "lavandula-angustifolia",
+      "common_name": "English Lavender",
+      "scientific_name": "Lavandula angustifolia",
+      "organism_group": "Flowering Plant",
+      "description": null,
+      "taxonomy": {
+        "kingdom": "Plantae",
+        "phylum": "Tracheophyta",
+        "class": "Magnoliopsida",
+        "order": "Lamiales",
+        "family": "Lamiaceae",
+        "genus": "Lavandula"
+      },
+      "habitat": "Sunny, well-drained calcareous slopes and dry meadows",
+      "distribution": "North America, Austria, Baltic States, Bulgaria, East Aegean Is.",
+      "ecological_role": "High-nectar aromatic shrub attracting bumblebees, honey bees, and butterflies.",
+      "conservation_status": null,
+      "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/172041726/medium.jpg",
+      "image_attribution": "(c) Naturalista, some rights reserved (CC BY)",
+      "gbif_taxon_key": 2927305,
+      "source_url": "https://www.gbif.org/species/2927305",
+      "communities": [
+        "pollinator-networks",
+        "medicinal-plants"
+      ]
+    },
+    {
+      "id": "trifolium-pratense",
+      "slug": "trifolium-pratense",
+      "common_name": "Red Clover",
+      "scientific_name": "Trifolium pratense",
+      "organism_group": "Flowering Plant",
+      "description": null,
+      "taxonomy": {
+        "kingdom": "Plantae",
+        "phylum": "Tracheophyta",
+        "class": "Magnoliopsida",
+        "order": "Fabales",
+        "family": "Fabaceae",
+        "genus": "Trifolium"
+      },
+      "habitat": "Temperate meadows, pastures, and grassy margins",
+      "distribution": "Caribbean, North America, Oceania, Afghanistan",
+      "ecological_role": "Nitrogen-fixing legume and vital nectar plant for long-tongued bumblebees.",
+      "conservation_status": null,
+      "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/55619862/medium.jpeg",
+      "image_attribution": "(c) Tom Norton, some rights reserved (CC BY)",
+      "gbif_taxon_key": 8324121,
+      "source_url": "https://www.gbif.org/species/8324121",
+      "communities": [
+        "pollinator-networks",
+        "grassland-biodiversity"
+      ]
+    },
+    {
+      "id": "apis-mellifera",
+      "slug": "apis-mellifera",
+      "common_name": "Western Honey Bee",
+      "scientific_name": "Apis mellifera",
+      "organism_group": "Pollinator",
+      "description": "Comments: This introduced and managed species is widespread and abundant in Minnesota.",
+      "taxonomy": {
+        "kingdom": "Animalia",
+        "phylum": "Arthropoda",
+        "class": "Insecta",
+        "order": "Hymenoptera",
+        "family": "Apidae",
+        "genus": "Apis"
+      },
+      "habitat": "Meadows, orchards, woodlands, and agricultural landscapes",
+      "distribution": "Corvo, Faial, Flores, Graciosa, Pico",
+      "ecological_role": "Generalist insect pollinator facilitating cross-pollination across dozens of flowering plant families.",
+      "conservation_status": null,
+      "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/217394043/medium.jpeg",
+      "image_attribution": "no rights reserved",
+      "gbif_taxon_key": 1341976,
+      "source_url": "https://www.gbif.org/species/1341976",
+      "communities": [
+        "pollinator-networks",
+        "grassland-biodiversity"
+      ]
+    },
+    {
+      "id": "bombus-terrestris",
+      "slug": "bombus-terrestris",
+      "common_name": "Buff-tailed Bumblebee",
+      "scientific_name": "Bombus terrestris",
+      "organism_group": "Pollinator",
+      "description": null,
+      "taxonomy": {
+        "kingdom": "Animalia",
+        "phylum": "Arthropoda",
+        "class": "Insecta",
+        "order": "Hymenoptera",
+        "family": "Apidae",
+        "genus": "Bombus"
+      },
+      "habitat": "Temperate grasslands, gardens, and woodland edges",
+      "distribution": "Corvo, Faial, Flores, Graciosa, Pico",
+      "ecological_role": "Buzz-pollinator capable of foraging in cool weather, critical for deep-corolla wildflowers.",
+      "conservation_status": null,
+      "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/733614806/medium.jpg",
+      "image_attribution": "(c) Alan Flisch, some rights reserved (CC BY)",
+      "gbif_taxon_key": 1340503,
+      "source_url": "https://www.gbif.org/species/1340503",
+      "communities": [
+        "pollinator-networks",
+        "grassland-biodiversity"
+      ]
+    },
+    {
+      "id": "danaus-plexippus",
+      "slug": "danaus-plexippus",
+      "common_name": "Monarch Butterfly",
+      "scientific_name": "Danaus plexippus",
+      "organism_group": "Pollinator",
+      "description": "– seasonal migrant, mass southbound movement in fall.",
+      "taxonomy": {
+        "kingdom": "Animalia",
+        "phylum": "Arthropoda",
+        "class": "Insecta",
+        "order": "Lepidoptera",
+        "family": "Nymphalidae",
+        "genus": "Danaus"
+      },
+      "habitat": "Prairies, meadows, and migratory corridors with milkweed",
+      "distribution": "Corvo, Faial, Flores, Graciosa, Pico",
+      "ecological_role": "Specialist herbivore on Asclepias as a larva and generalist nectar pollinator as an adult.",
+      "conservation_status": null,
+      "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/1181829/medium.jpg",
+      "image_attribution": "(c) Jon Sullivan, some rights reserved (CC BY)",
+      "gbif_taxon_key": 5133088,
+      "source_url": "https://www.gbif.org/species/5133088",
+      "communities": [
+        "pollinator-networks",
+        "grassland-biodiversity"
+      ]
+    },
+    {
+      "id": "vanessa-cardui",
+      "slug": "vanessa-cardui",
+      "common_name": "Painted Lady Butterfly",
+      "scientific_name": "Vanessa cardui",
+      "organism_group": "Pollinator",
+      "description": null,
+      "taxonomy": {
+        "kingdom": "Animalia",
+        "phylum": "Arthropoda",
+        "class": "Insecta",
+        "order": "Lepidoptera",
+        "family": "Nymphalidae",
+        "genus": "Vanessa"
+      },
+      "habitat": "Open grasslands, scrublands, and migratory habitats worldwide",
+      "distribution": "Corvo, Faial, Flores, Graciosa, Pico",
+      "ecological_role": "Long-distance migratory pollinator visiting Asteraceae and other meadow flowers.",
+      "conservation_status": null,
+      "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/54031036/medium.jpeg",
+      "image_attribution": "(c) Shirley Zundell, some rights reserved (CC BY)",
+      "gbif_taxon_key": 4299368,
+      "source_url": "https://www.gbif.org/species/4299368",
+      "communities": [
+        "pollinator-networks",
+        "grassland-biodiversity"
+      ]
+    },
+    {
+      "id": "quercus-robur",
+      "slug": "quercus-robur",
+      "common_name": "English Oak",
+      "scientific_name": "Quercus robur",
+      "organism_group": "Tree",
+      "description": null,
+      "taxonomy": {
+        "kingdom": "Plantae",
+        "phylum": "Tracheophyta",
+        "class": "Magnoliopsida",
+        "order": "Fagales",
+        "family": "Fagaceae",
+        "genus": "Quercus"
+      },
+      "habitat": "Temperate deciduous woodlands and lowland forests",
+      "distribution": "North America, Albania",
+      "ecological_role": "Foundation canopy tree supporting hundreds of insect herbivores, mycorrhizal fungi, and acorn dispersers.",
+      "conservation_status": null,
+      "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/10407529/medium.jpeg",
+      "image_attribution": "(c) Natalya Ivanova, some rights reserved (CC BY)",
+      "gbif_taxon_key": 2878688,
+      "source_url": "https://www.gbif.org/species/2878688",
+      "communities": [
+        "temperate-woodlands"
+      ]
+    },
+    {
+      "id": "fagus-sylvatica",
+      "slug": "fagus-sylvatica",
+      "common_name": "European Beech",
+      "scientific_name": "Fagus sylvatica",
+      "organism_group": "Tree",
+      "description": null,
+      "taxonomy": {
+        "kingdom": "Plantae",
+        "phylum": "Tracheophyta",
+        "class": "Magnoliopsida",
+        "order": "Fagales",
+        "family": "Fagaceae",
+        "genus": "Fagus"
+      },
+      "habitat": "Moist temperate deciduous forests",
+      "distribution": "North America, England (England, Wales, Isle of Man, Scotland, Outer Hebrides, Orkney Isl., Shetland Isl., Isles of Scilly); Ireland (Ireland, Northern Ireland); Denmark; Norway; Sweden; Netherlands; Belgium; Luxembourg; Germany (Brandenburg, Berlin, Baden-Württemberg, Bayern, Hessen, Hamburg, Mecklenburg-Vorpommern, Niedersachsen, Nordrhein-Westfalen, Rheinland-Pfalz, Schleswig-Holstein, Saarland, Sachsen, Sachsen-Anhalt, Thüringen); Switzerland; Liechtenstein; Austria; Poland; Czech Republic; Slovakia; Hungary; Spain; France; Channel Isl. (Alderney, Guernsey, Jersey, Sark); Corsica; Italy; Sicily; San Marino; Slovenia; Croatia; Bosnia & Hercegovina; Montenegro; Serbia; Kosovo; Albania; Romania; Bulgaria; European Turkey; N-Greece (mountains south to Mt. Pelion); S-European Russia; Estonia [I]; Belarus [I]; W-European Russia; Moldova; Ukraine; Crimea; India [I] (Himachal Pradesh [I], Uttarakhand [I]); Java [I]; Canada [I] (Ontario [I]); USA [I] (Massachusetts [I], Maryland [I], Maine [I], New York [I], Ohio [I], Rhode Island [I], Utah [I]); Haiti [I], Albania, Austria, Baltic States",
+      "ecological_role": "Canopy-dominant tree forming ectomycorrhizal networks and producing beechnuts for forest wildlife.",
+      "conservation_status": null,
+      "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/408459425/medium.jpeg",
+      "image_attribution": "no rights reserved",
+      "gbif_taxon_key": 2882316,
+      "source_url": "https://www.gbif.org/species/2882316",
+      "communities": [
+        "temperate-woodlands"
+      ]
+    },
+    {
+      "id": "malus-domestica",
+      "slug": "malus-domestica",
+      "common_name": "Apple Tree",
+      "scientific_name": "Malus domestica",
+      "organism_group": "Tree",
+      "description": null,
+      "taxonomy": {
+        "kingdom": "Plantae",
+        "phylum": "Tracheophyta",
+        "class": "Magnoliopsida",
+        "order": "Rosales",
+        "family": "Rosaceae",
+        "genus": "Malus"
+      },
+      "habitat": "Woodland edges and temperate orchards",
+      "distribution": "East Africa, Inaccessible Island, Nightingale Island, Tristan da Cunha, Middle America",
+      "ecological_role": "Insect-pollinated fruit tree reliant on bees for fruit set and mammals/birds for seed dispersal.",
+      "conservation_status": null,
+      "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/491893168/medium.jpg",
+      "image_attribution": "(c) Alexander Dubynin, some rights reserved (CC BY)",
+      "gbif_taxon_key": 3001244,
+      "source_url": "https://www.gbif.org/species/3001244",
+      "communities": [
+        "temperate-woodlands",
+        "pollinator-networks"
+      ]
+    },
+    {
+      "id": "garrulus-glandarius",
+      "slug": "garrulus-glandarius",
+      "common_name": "Eurasian Jay",
+      "scientific_name": "Garrulus glandarius",
+      "organism_group": "Bird",
+      "description": "1 ex.; Turkey, Istanbul Province, Sazlıdere Reservoir; 2021 - 04 - 25; (Table 3) • 1 ex.; Turkey, Istanbul Province, Sazlıdere Reservoir; 2021 - 04 - 27; (Table 3) • 1 ex.; Turkey, Istanbul Province, Sazlıdere Reservoir; 2021 - 05 - 23; (Table 3) • 1 ex.; Turkey, Istanbul Province, Catalca, Riparian Habitat; 2021 - 05…",
+      "taxonomy": {
+        "kingdom": "Animalia",
+        "phylum": "Chordata",
+        "class": "Aves",
+        "order": "Passeriformes",
+        "family": "Corvidae",
+        "genus": "Garrulus"
+      },
+      "habitat": "Oak and mixed deciduous woodlands",
+      "distribution": "Oriental Region, PAL, Africa, Europe & Northern Asia (excluding China), Southern Asia",
+      "ecological_role": "Primary scatter-hoarding disperser of oak acorns, enabling natural forest regeneration.",
+      "conservation_status": null,
+      "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/168146456/medium.jpg",
+      "image_attribution": "(c) Luc Viatour, some rights reserved (CC BY-SA)",
+      "gbif_taxon_key": 5229493,
+      "source_url": "https://www.gbif.org/species/5229493",
+      "communities": [
+        "temperate-woodlands"
+      ]
+    },
+    {
+      "id": "sciurus-vulgaris",
+      "slug": "sciurus-vulgaris",
+      "common_name": "Eurasian Red Squirrel",
+      "scientific_name": "Sciurus vulgaris",
+      "organism_group": "Mammal",
+      "description": "Habitat. Coniferous, deciduous, and mixed forests and parklands from sea level to subalpine forests within the great mountains of Europe and northern Asia. The Eurasian Red Squirrel can be found in urban and suburban areas, conifer plantations, and secondary forests at generally lower densities. It is uncommon in fragm…",
+      "taxonomy": {
+        "kingdom": "Animalia",
+        "phylum": "Chordata",
+        "class": "Mammalia",
+        "order": "Rodentia",
+        "family": "Sciuridae",
+        "genus": "Sciurus"
+      },
+      "habitat": "Temperate coniferous and broadleaf woodlands",
+      "distribution": "Reunion, Europe & Northern Asia (excluding China), Southern Asia",
+      "ecological_role": "Seed predator and scatter-hoarding disperser of tree seeds and fungal spores.",
+      "conservation_status": null,
+      "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/462357539/medium.jpg",
+      "image_attribution": "(c) Rhododendrites, some rights reserved (CC BY-SA)",
+      "gbif_taxon_key": 8211070,
+      "source_url": "https://www.gbif.org/species/8211070",
+      "communities": [
+        "temperate-woodlands"
+      ]
+    },
+    {
+      "id": "amanita-muscaria",
+      "slug": "amanita-muscaria",
+      "common_name": "Fly Agaric",
+      "scientific_name": "Amanita muscaria",
+      "organism_group": "Fungus",
+      "description": null,
+      "taxonomy": {
+        "kingdom": "Fungi",
+        "phylum": "Basidiomycota",
+        "class": "Agaricomycetes",
+        "order": "Agaricales",
+        "family": "Amanitaceae",
+        "genus": "Amanita"
+      },
+      "habitat": "Temperate and boreal woodland soils beneath host trees",
+      "distribution": "AU, BR",
+      "ecological_role": "Ectomycorrhizal fungus exchanging soil nutrients and water for host tree carbohydrates.",
+      "conservation_status": null,
+      "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/432197409/medium.jpeg",
+      "image_attribution": "(c) Johan Adler, some rights reserved (CC BY)",
+      "gbif_taxon_key": 8168319,
+      "source_url": "https://www.gbif.org/species/8168319",
+      "communities": [
+        "temperate-woodlands"
+      ]
+    },
+    {
+      "id": "rhizophora-mangle",
+      "slug": "rhizophora-mangle",
+      "common_name": "Red Mangrove",
+      "scientific_name": "Rhizophora mangle",
+      "organism_group": "Tree",
+      "description": "Tree or shrub, in mangroves and on coastal sands. C. N.: miengo (kc); patu (kb); mangue-de-praia, mangue-roxo (pt). Uses: artefacts, charcoal. Conservation: LC (IUCN 2017); EN (Costa et al. 2009, 2019)",
+      "taxonomy": {
+        "kingdom": "Plantae",
+        "phylum": "Tracheophyta",
+        "class": "Magnoliopsida",
+        "order": "Malpighiales",
+        "family": "Rhizophoraceae",
+        "genus": "Rhizophora"
+      },
+      "habitat": "Tropical and subtropical intertidal coastal zones and estuaries",
+      "distribution": "Caribbean, North America, Oceania, Senegal; Gambia; Guinea-Bissau; Guinea; Sierra Leone; Benin; SW-Nigeria; Cameroon; São Tomé; Gabon; NW-Angola; New Caledonia; Vanuatu; Tonga (Tongatapu, Nomuka, Vava'u); Fiji; Wallis & Futuna ('Uvea Isl. [Wallis]); American Samoa (Tutuila, Aunu'u); [Western] Samoa ('Upolu, Savai'i, Aleipata Isl.); Hawaii [I] (Kauai [I], Oahu [I], Molokai [I], Lanai [I], Maui [I], Hawaii Isl. [I]); USA (Florida, North Carolina, South Carolina); Mexico (Baja California Norte, Baja California Sur, Campeche, Chiapas, Colima, Guerrero, Jalisco, Michoacan, Nayarit, Oaxaca, Puebla, Quintana Roo, Sinaloa, Sonora, Tabasco, Tamaulipas, Veracruz, Yucatan); Guatemala; Belize; El Salvador; Honduras; Nicaragua; Costa Rica; Panama; Bahamas; Turks & Caicos Isl.; Cuba; Cayman Isl.; Jamaica; Hispaniola; Puerto Rico; Virgin Isl. (Anegada, Guana, Jost van Dyke, St. Croix, St. John, St. Thomas, Tortola, Virgin Gorda); St. Martin/St. Maarten; St. Kitts; Antigua; Barbuda; Montserrat; Guadeloupe; Martinique; St. Lucia; St. Vincent; Grenada; Barbados; San Andres y Providencia (San Andres, Providencia y Santa Catalina); Colombia (Antioquia, Atlántico, Bolívar, Cauca, Chocó, Córdoba, La Guajira, Magdalena, Nariño, Sucre, Valle); Venezuela (Anzoategui, Aragua, Carabobo, Delta Amacuro, Dependencias Federales, Venezuela Distrito Federal, Falcon, Guarico, Miranda, Monagas, Nueva Esparta, Sucre, Yaracuy, Zulia); Guyana; Surinam; French Guiana; Ecuador; Galapagos; Peru; N-Brazil (Pará); NE-Brazil (Maranhão, Pernambuco, Bahia); SE-Brazil (São Paulo, Rio de Janeiro); S-Brazil (Paraná, Santa Catarina), Angola",
+      "ecological_role": "Coastal ecosystem engineer stabilizing shorelines, sequestering carbon, and sheltering juvenile marine life.",
+      "conservation_status": null,
+      "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/125165299/medium.jpg",
+      "image_attribution": "(c) James St. John, some rights reserved (CC BY)",
+      "gbif_taxon_key": 3086528,
+      "source_url": "https://www.gbif.org/species/3086528",
+      "communities": [
+        "mangrove-ecosystems"
+      ]
+    },
+    {
+      "id": "avicennia-germinans",
+      "slug": "avicennia-germinans",
+      "common_name": "Black Mangrove",
+      "scientific_name": "Avicennia germinans",
+      "organism_group": "Tree",
+      "description": "PHENOLOGY. — Flowering: throughout the year; fruiting: April – January (especially in August, and likely throughout the year).",
+      "taxonomy": {
+        "kingdom": "Plantae",
+        "phylum": "Tracheophyta",
+        "class": "Magnoliopsida",
+        "order": "Lamiales",
+        "family": "Acanthaceae",
+        "genus": "Avicennia"
+      },
+      "habitat": "Brackish coastal mudflats and upper intertidal mangrove zones",
+      "distribution": "Caribbean, North America, Mauritania; Senegal; Gambia; Guinea-Bissau; Guinea; Sierra Leone; Liberia; Ivory Coast; Ghana; Togo; Benin; Nigeria; Cameroon; Bioko Isl. [Fernando Poo]; São Tomé; Gabon; Equatorial Guinea; Congo [Brazzaville]; D.R.Congo [Zaire]; Angola; USA (Florida, Louisiana, Mississippi, Texas); Bermuda; Mexico (Baja California Norte, Baja California Sur, Campeche, Chiapas, Colima, Guerrero, Jalisco, Michoacán, Nayarit, Oaxaca, Quintana Roo, San Luis Potosí, Sinaloa, Sonora, Tabasco, Tamaulipas, Veracruz, Yucatan); Guatemala; Belize; El Salvador; Honduras; Nicaragua; Costa Rica; Panama; Bahamas (Abaco, Andros, Cat, Crooked, Drunkenmans, Easter, Exuma, Fortune, Frozen, Grand Bahama, Great Abaco, Great Exuma, Great Guana, Great Harbour, Gun, Hummingbird, Inagua, Long, Mariguana, New Providence, North Bimini, Salt, Ship Channel, South Bimini, South East, Tonay, Wells); Turks and Caicos Isl.; Cuba (incl. Isla de la Juventud); Cayman Isl. (Grand Cayman, Little Cayman); Jamaica; Hispaniola (Dominican Republic, Haiti); Puerto Rico (incl. Culebra Isl., Ratones Isl., Vieques Isl.); Virgin Isl. (Buck, Jost Van Dyke, St. Croix, St. Thomas, Tortola, Virgin Gorda); Anguilla; St. Martin/St. Maarten; St. Barthélémy; St. Kitts; Antigua; Barbuda; Montserrat; Guadeloupe; Martinique; Grenadines; St. Vincent; Grenada; Tobago; Trinidad; Bonaire; Curacao; San Andres y Providencia (San Andres, Providencia y Santa Catalina); Colombia (Antioquia, Atlántico, Bolívar, Chocó, La Guajira, Magdalena, Nariño, Sucre, Valle); Venezuela (Anzoategui, Aragua, Delta Amacuro, Dependencias Federales, Venezuela Distrito Federal, Falcon, Miranda, Monagas, Nueva Esparta, Sucre, Yaracuy, Zulia); Guyana; Surinam; French Guiana; Ecuador (El Oro, Guayas, Manabi); Galapagos (Santa Cruz); N-Brazil (Amapa, Pará); NE-Brazil (Maranhao, Ceara, Bahia); SE-Brazil (Rio de Janeiro); S-Brazil (Paraná), Alabama, Angola",
+      "ecological_role": "Salt-excreting mangrove tree providing nectar for coastal bees and pneumatophore habitat.",
+      "conservation_status": null,
+      "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/288503695/medium.jpeg",
+      "image_attribution": "(c) Stuart Cable, some rights reserved (CC BY)",
+      "gbif_taxon_key": 2925400,
+      "source_url": "https://www.gbif.org/species/2925400",
+      "communities": [
+        "mangrove-ecosystems",
+        "pollinator-networks"
+      ]
+    },
+    {
+      "id": "laguncularia-racemosa",
+      "slug": "laguncularia-racemosa",
+      "common_name": "White Mangrove",
+      "scientific_name": "Laguncularia racemosa",
+      "organism_group": "Tree",
+      "description": "Tree or shrub, in mangrove. Conservation: LC (IUCN 2017); EN (Costa et al. 2009, 2019)",
+      "taxonomy": {
+        "kingdom": "Plantae",
+        "phylum": "Tracheophyta",
+        "class": "Magnoliopsida",
+        "order": "Myrtales",
+        "family": "Combretaceae",
+        "genus": "Laguncularia"
+      },
+      "habitat": "Upper intertidal coastal lagoons and mangrove fringes",
+      "distribution": "Caribbean, North America, Senegal; Gambia; Guinea-Bissau; Guinea; Sierra Leone; Liberia; Ghana; Benin; Nigeria; Cameroon; Bioko Isl. [Fernando Poo]; Equatorial Guinea; Gabon; NW-Angola; USA (Florida, Texas); Mexico (Baja California Norte, Baja California Sur, Campeche, Chiapas, Colima, Guerrero, Jalisco, Michoacán, Nayarit, Oaxaca, Puebla, Quintana Roo, San Luis Potosi, Sinaloa, Sonora, Tabasco, Tamaulipas, Veracruz, Yucatan); Guatemala; Belize; El Salvador; Honduras; Nicaragua; Costa Rica; Panama; Bahamas; Turks & Caicos Isl.; Cuba; Cayman Isl.; Jamaica; Hispaniola; Puerto Rico; Virgin Isl. (Anegada, Guana, Jost van Dyke, St. Croix, St. John, St. Thomas, Tortola, Virgin Gorda); Anguilla; St. Martin/St. Maarten; St. Barthélémy; St. Kitts; Antigua; Barbuda; Montserrat; Guadeloupe; Marie-Galante; Dominica; Martinique; St. Lucia; Grenadines; St. Vincent; Grenada; Barbados; Tobago; Trinidad; Aruba; Bonaire; Curacao; San Andres y Providencia (San Andres, Providencia y Santa Catalina); Colombia (Antioquia, Atlántico, Bolívar, Cauca, Chocó, Córdoba, La Guajira, Magdalena, Nariño, Sucre, Valle); Isla Margarita; Venezuela (Aragua, Carabobo, Delta Amacuro, Falcon, Monagas, Nueva Esparta, Sucre, Zulia); Guyana; Surinam; French Guiana; Ecuador; Galapagos; Peru; N-Brazil (Amapa, Amazonas); NE-Brazil (Maranhao, Pernambuco, Bahia); SE-Brazil (São Paulo, Rio de Janeiro); S-Brazil (Paraná, Santa Catarina), Angola, Aruba",
+      "ecological_role": "Coastal stabilizer with extrafloral nectaries that attract ants and pollinating insects.",
+      "conservation_status": null,
+      "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/112367126/medium.jpg",
+      "image_attribution": "(c) Tarciso Leão, some rights reserved (CC BY)",
+      "gbif_taxon_key": 3189382,
+      "source_url": "https://www.gbif.org/species/3189382",
+      "communities": [
+        "mangrove-ecosystems"
+      ]
+    },
+    {
+      "id": "aratus-pisonii",
+      "slug": "aratus-pisonii",
+      "common_name": "Mangrove Tree Crab",
+      "scientific_name": "Aratus pisonii",
+      "organism_group": "Other",
+      "description": "Distribution / Habitat WA; shoreline (mangrove).",
+      "taxonomy": {
+        "kingdom": "Animalia",
+        "phylum": "Arthropoda",
+        "class": "Malacostraca",
+        "order": "Decapoda",
+        "family": "Sesarmidae",
+        "genus": "Aratus"
+      },
+      "habitat": "Mangrove canopy branches and intertidal prop roots",
+      "distribution": "Western Atlantic Ocean, Martinique, Bonaire, Curaçao, Saint Croix",
+      "ecological_role": "Arboreal omnivore and primary consumer of mangrove leaves, cycling nutrients in coastal food webs.",
+      "conservation_status": null,
+      "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/2989025/medium.JPG",
+      "image_attribution": "(c) Annika Lindqvist, some rights reserved (CC BY)",
+      "gbif_taxon_key": 5178602,
+      "source_url": "https://www.gbif.org/species/5178602",
+      "communities": [
+        "mangrove-ecosystems"
+      ]
+    },
+    {
+      "id": "eudocimus-albus",
+      "slug": "eudocimus-albus",
+      "common_name": "American White Ibis",
+      "scientific_name": "Eudocimus albus",
+      "organism_group": "Bird",
+      "description": null,
+      "taxonomy": {
+        "kingdom": "Animalia",
+        "phylum": "Chordata",
+        "class": "Aves",
+        "order": "Pelecaniformes",
+        "family": "Threskiornithidae",
+        "genus": "Eudocimus"
+      },
+      "habitat": "Coastal marshes, mangrove swamps, and tidal mudflats",
+      "distribution": "Caribe, Orinoco, Middle America, North America, South America, Caribbean",
+      "ecological_role": "Wading predator feeding on mangrove crabs and aquatic invertebrates while nesting in mangrove canopies.",
+      "conservation_status": null,
+      "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/431241996/medium.jpeg",
+      "image_attribution": "(c) David Garza, some rights reserved (CC BY)",
+      "gbif_taxon_key": 5229205,
+      "source_url": "https://www.gbif.org/species/5229205",
+      "communities": [
+        "mangrove-ecosystems"
+      ]
+    },
+    {
+      "id": "ficus-benghalensis",
+      "slug": "ficus-benghalensis",
+      "common_name": "Banyan Fig",
+      "scientific_name": "Ficus benghalensis",
+      "organism_group": "Tree",
+      "description": "1 ex.; Bangladesh, Dhaka Division, Dhaka, Sonargaon and adjacent areas, lat: 23.72, long: 90.44, elev: 25; 2013 - 09 - 01 - 2013 - 09 - 30; (Table 6) • 1 ex.; Bangladesh, Dhaka Division, Dhaka, roadside and adjacent areas of Dhaka – Chittagong Highway, lat: 23.72, long: 90.44, elev: 25; 2013 - 09 - 01 - 2013 - 09 - 30;…",
+      "taxonomy": {
+        "kingdom": "Plantae",
+        "phylum": "Tracheophyta",
+        "class": "Magnoliopsida",
+        "order": "Rosales",
+        "family": "Moraceae",
+        "genus": "Ficus"
+      },
+      "habitat": "Tropical moist deciduous and evergreen forests of South Asia",
+      "distribution": "North America, St. Helena [c]; Mozambique Channel Isl. [Îles Éparses] [c] (Juan de Nova Isl. [c]); Mauritius [I]; La Réunion [I]; Rodrigues [I]; Aldabra [I] (Farquhar Isl. [I]); Seychelles [I]; Chagos Arch. [I] (Diego Garcia [I]); Afghanistan [c]; Ogasawara Isl. [I] (Chichijima [I], Hahajima [I]); Taiwan [I]; Pakistan; Nepal; Bhutan; India (throughout); Bangladesh; Lakshadweep Isl. [Laccadives] [I]; Maldives [I]; Sri Lanka [I]; Bangladesh; Andaman Isl. [I]; Nicobar Isl. [I]; Myanmar [I] (Mandalay [I], Mon [I], Rakhine [I], Taninthayi [I]); Thailand [c]; Laos [I]; Vietnam [I]; Singapore [I]; Philippines [c]; Java [I]; Lesser Sunda Isl. [I] (Bali [I]); Australia [I] (C-Queensland [I]); Gilbert Isl. [I] (Tarawa [I]); Society Isl. [I] (Raiatea [I]); Northern Marianas [I] (Pagan [I]); Guam [I]; USA [I] (Florida [I]); Mexico [I]; Panama [I]; Jamaica [I]; Trinidad [I]; Colombia [I]; Guyana [I]; Galapagos [I], Afghanistan, Andaman Is., Assam",
+      "ecological_role": "Keystone fig tree providing year-round fruit for frugivorous bats and birds, and host to fig wasps.",
+      "conservation_status": null,
+      "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/192133322/medium.jpg",
+      "image_attribution": "(c) Yoav Daniel Bar-Ness, some rights reserved (CC BY)",
+      "gbif_taxon_key": 5361919,
+      "source_url": "https://www.gbif.org/species/5361919",
+      "communities": [
+        "western-ghats",
+        "medicinal-plants"
+      ]
+    },
+    {
+      "id": "artocarpus-heterophyllus",
+      "slug": "artocarpus-heterophyllus",
+      "common_name": "Jackfruit",
+      "scientific_name": "Artocarpus heterophyllus",
+      "organism_group": "Tree",
+      "description": "Artocarpus heterophyllus Lam. Names. Myanmar: mak-lang, mung-dung, ndung, pa-noh, panwe, peinne. English: jackfruit. Range. India. Cultivated in Myanmar. Uses. Bark: Employed as poultice to treat ulcers and abscesses. Sap: Utilized for same purposes as the bark. Seed: Used to treat indigestion. Root: Used to treat diar…",
+      "taxonomy": {
+        "kingdom": "Plantae",
+        "phylum": "Tracheophyta",
+        "class": "Magnoliopsida",
+        "order": "Rosales",
+        "family": "Moraceae",
+        "genus": "Artocarpus"
+      },
+      "habitat": "Humid tropical forests and Western Ghats agroforestry",
+      "distribution": "East Africa, Galápagos Islands, Caribbean, Oceania, Southern Asia",
+      "ecological_role": "Large-fruited canopy tree supporting fruit bats, primates, and tropical pollinators.",
+      "conservation_status": null,
+      "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/40635707/medium.jpeg",
+      "image_attribution": "(c) Carolina Leal, some rights reserved (CC BY)",
+      "gbif_taxon_key": 2984565,
+      "source_url": "https://www.gbif.org/species/2984565",
+      "communities": [
+        "western-ghats"
+      ]
+    },
+    {
+      "id": "mangifera-indica",
+      "slug": "mangifera-indica",
+      "common_name": "Mango Tree",
+      "scientific_name": "Mangifera indica",
+      "organism_group": "Tree",
+      "description": "1 ex.; Bangladesh, Dhaka Division, Dhaka, Sonargaon and adjacent areas, lat: 23.72, long: 90.44, elev: 25; 2013 - 09 - 01 - 2013 - 09 - 30; (Table 6).",
+      "taxonomy": {
+        "kingdom": "Plantae",
+        "phylum": "Tracheophyta",
+        "class": "Magnoliopsida",
+        "order": "Sapindales",
+        "family": "Anacardiaceae",
+        "genus": "Mangifera"
+      },
+      "habitat": "Tropical lowland forests and Western Ghats foothills",
+      "distribution": "East Africa, Galápagos Islands, Caribbean, North America, Oceania",
+      "ecological_role": "Insect- and bat-pollinated canopy tree whose fruits nourish frugivores.",
+      "conservation_status": null,
+      "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/30269758/medium.jpeg",
+      "image_attribution": "(c) Jagdish Supekar, some rights reserved (CC BY)",
+      "gbif_taxon_key": 3190638,
+      "source_url": "https://www.gbif.org/species/3190638",
+      "communities": [
+        "western-ghats",
+        "pollinator-networks"
+      ]
+    },
+    {
+      "id": "elettaria-cardamomum",
+      "slug": "elettaria-cardamomum",
+      "common_name": "Green Cardamom",
+      "scientific_name": "Elettaria cardamomum",
+      "organism_group": "Flowering Plant",
+      "description": "Elettaria cardamomum (L.) Maton Names. Myanmar: hparlar hpyu. English: lesser cardamon. Range. Native to southern India; cultivated widely in the tropics. Cultivated in Myanmar. Use. Seed: Used to cure headaches. Eat roasted seeds with medicines to cure urinary disorders. Together with the roots of peik-chin (Piper lon…",
+      "taxonomy": {
+        "kingdom": "Plantae",
+        "phylum": "Tracheophyta",
+        "class": "Liliopsida",
+        "order": "Zingiberales",
+        "family": "Zingiberaceae",
+        "genus": "Elettaria"
+      },
+      "habitat": "Shaded, humid evergreen forest understories of the Western Ghats",
+      "distribution": "Reunion, Southern Asia, India, Bangladesh, Cambodia",
+      "ecological_role": "Understory perennial herb dependent on native honey bees for pollination.",
+      "conservation_status": null,
+      "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/173196051/medium.jpg",
+      "image_attribution": "(c) Skjold Søndergaard, some rights reserved (CC BY)",
+      "gbif_taxon_key": 2759871,
+      "source_url": "https://www.gbif.org/species/2759871",
+      "communities": [
+        "western-ghats",
+        "medicinal-plants"
+      ]
+    },
+    {
+      "id": "pteropus-giganteus",
+      "slug": "pteropus-giganteus",
+      "common_name": "Indian Flying Fox",
+      "scientific_name": "Pteropus giganteus",
+      "organism_group": "Mammal",
+      "description": "Subspecies:: Subspecies Pteropus giganteus subsp. giganteus Brünnich 1782 Subspecies Pteropus giganteus subsp. ariel G. M. Allen 1908 Subspecies Pteropus giganteus subsp. chinghaiensis Wang and Wang 1962 Subspecies Pteropus giganteus subsp. leucocephalus Hodgson 1835",
+      "taxonomy": {
+        "kingdom": "Animalia",
+        "phylum": "Chordata",
+        "class": "Mammalia",
+        "order": "Chiroptera",
+        "family": "Pteropodidae",
+        "genus": "Pteropus"
+      },
+      "habitat": "Tropical forests, roosting in large fig and canopy trees",
+      "distribution": "Southern Asia",
+      "ecological_role": "Long-distance nocturnal pollinator and seed disperser for tropical forest trees.",
+      "conservation_status": null,
+      "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/310664701/medium.jpeg",
+      "image_attribution": "(c) Tejas M, some rights reserved (CC BY)",
+      "gbif_taxon_key": 5218642,
+      "source_url": "https://www.gbif.org/species/5218642",
+      "communities": [
+        "western-ghats"
+      ]
+    },
+    {
+      "id": "apis-cerana",
+      "slug": "apis-cerana",
+      "common_name": "Asiatic Honey Bee",
+      "scientific_name": "Apis cerana",
+      "organism_group": "Pollinator",
+      "description": "Asia. Nepal: hills and plains (upto 2,500 m).",
+      "taxonomy": {
+        "kingdom": "Animalia",
+        "phylum": "Arthropoda",
+        "class": "Insecta",
+        "order": "Hymenoptera",
+        "family": "Apidae",
+        "genus": "Apis"
+      },
+      "habitat": "Tropical forests, Western Ghats understories, and orchards",
+      "distribution": "Australia, Europe & Northern Asia (excluding China), Southern Asia",
+      "ecological_role": "Native Asian pollinator essential for cardamom, mango, and wild forest flora.",
+      "conservation_status": null,
+      "image_url": "https://inaturalist-open-data.s3.amazonaws.com/photos/172830892/medium.jpeg",
+      "image_attribution": "(c) Rajesh Balakrishnan, some rights reserved (CC BY)",
+      "gbif_taxon_key": 1341979,
+      "source_url": "https://www.gbif.org/species/1341979",
+      "communities": [
+        "western-ghats",
+        "pollinator-networks"
+      ]
+    }
+  ],
+  "interactions": [
+    {
+      "id": "int-1",
+      "source_species_id": "bombus-terrestris",
+      "target_species_id": "lavandula-angustifolia",
+      "target_organism_name": "English Lavender",
+      "interaction_type": "herbivory",
+      "evidence_source": "GloBI (Global Biotic Interactions)",
+      "source_url": "https://www.globalbioticinteractions.org/?interactionType=eatenBy&sourceTaxon=Lavandula%20angustifolia&targetTaxon=Bombus%20terrestris",
+      "notes": "Documented eatenBy interaction via GloBI."
+    },
+    {
+      "id": "int-2",
+      "source_species_id": "apis-mellifera",
+      "target_species_id": "lavandula-angustifolia",
+      "target_organism_name": "English Lavender",
+      "interaction_type": "herbivory",
+      "evidence_source": "GloBI (Global Biotic Interactions)",
+      "source_url": "https://www.globalbioticinteractions.org/?interactionType=eatenBy&sourceTaxon=Lavandula%20angustifolia&targetTaxon=Apis%20mellifera",
+      "notes": "Documented eatenBy interaction via GloBI."
+    },
+    {
+      "id": "int-3",
+      "source_species_id": "vanessa-cardui",
+      "target_species_id": "lavandula-angustifolia",
+      "target_organism_name": "English Lavender",
+      "interaction_type": "herbivory",
+      "evidence_source": "GloBI (Global Biotic Interactions)",
+      "source_url": "https://www.globalbioticinteractions.org/?interactionType=eatenBy&sourceTaxon=Lavandula%20angustifolia&targetTaxon=Vanessa%20cardui",
+      "notes": "Documented eatenBy interaction via GloBI."
+    },
+    {
+      "id": "int-4",
+      "source_species_id": "bombus-terrestris",
+      "target_species_id": "malus-domestica",
+      "target_organism_name": "Apple Tree",
+      "interaction_type": "herbivory",
+      "evidence_source": "GloBI (Global Biotic Interactions)",
+      "source_url": "https://www.globalbioticinteractions.org/?interactionType=eats&sourceTaxon=Bombus%20terrestris&targetTaxon=Malus%20domestica",
+      "notes": "Documented eats interaction via GloBI."
+    },
+    {
+      "id": "int-5",
+      "source_species_id": "bombus-terrestris",
+      "target_species_id": "asclepias-syriaca",
+      "target_organism_name": "Common Milkweed",
+      "interaction_type": "herbivory",
+      "evidence_source": "GloBI (Global Biotic Interactions)",
+      "source_url": "https://www.globalbioticinteractions.org/?interactionType=eats&sourceTaxon=Bombus%20terrestris&targetTaxon=Asclepias%20syriaca",
+      "notes": "Documented eats interaction via GloBI."
+    },
+    {
+      "id": "int-6",
+      "source_species_id": "danaus-plexippus",
+      "target_species_id": "asclepias-syriaca",
+      "target_organism_name": "Common Milkweed",
+      "interaction_type": "herbivory",
+      "evidence_source": "GloBI (Global Biotic Interactions)",
+      "source_url": "https://www.globalbioticinteractions.org/?interactionType=eats&sourceTaxon=Danaus%20plexippus&targetTaxon=Asclepias%20syriaca",
+      "notes": "Documented eats interaction via GloBI."
+    },
+    {
+      "id": "int-7",
+      "source_species_id": "danaus-plexippus",
+      "target_species_id": "trifolium-pratense",
+      "target_organism_name": "Red Clover",
+      "interaction_type": "herbivory",
+      "evidence_source": "GloBI (Global Biotic Interactions)",
+      "source_url": "https://www.globalbioticinteractions.org/?interactionType=eats&sourceTaxon=Danaus%20plexippus&targetTaxon=Trifolium%20pratense",
+      "notes": "Documented eats interaction via GloBI."
+    },
+    {
+      "id": "int-8",
+      "source_species_id": "danaus-plexippus",
+      "target_species_id": "lavandula-angustifolia",
+      "target_organism_name": "English Lavender",
+      "interaction_type": "pollination",
+      "evidence_source": "GloBI (Global Biotic Interactions)",
+      "source_url": "https://www.globalbioticinteractions.org/?interactionType=visitsFlowersOf&sourceTaxon=Danaus%20plexippus&targetTaxon=Lavandula%20angustifolia",
+      "notes": "Documented visitsFlowersOf interaction via GloBI."
+    },
+    {
+      "id": "int-9",
+      "source_species_id": "vanessa-cardui",
+      "target_species_id": "helianthus-annuus",
+      "target_organism_name": "Common Sunflower",
+      "interaction_type": "pollination",
+      "evidence_source": "GloBI (Global Biotic Interactions)",
+      "source_url": "https://www.globalbioticinteractions.org/?interactionType=pollinates&sourceTaxon=Vanessa%20cardui&targetTaxon=Helianthus%20annuus",
+      "notes": "Documented pollinates interaction via GloBI."
+    },
+    {
+      "id": "int-10",
+      "source_species_id": "vanessa-cardui",
+      "target_species_id": "trifolium-pratense",
+      "target_organism_name": "Red Clover",
+      "interaction_type": "pollination",
+      "evidence_source": "GloBI (Global Biotic Interactions)",
+      "source_url": "https://www.globalbioticinteractions.org/?interactionType=visitsFlowersOf&sourceTaxon=Vanessa%20cardui&targetTaxon=Trifolium%20pratense",
+      "notes": "Documented visitsFlowersOf interaction via GloBI."
+    },
+    {
+      "id": "int-11",
+      "source_species_id": "sciurus-vulgaris",
+      "target_species_id": "fagus-sylvatica",
+      "target_organism_name": "European Beech",
+      "interaction_type": "herbivory",
+      "evidence_source": "GloBI (Global Biotic Interactions)",
+      "source_url": "https://www.globalbioticinteractions.org/?interactionType=eats&sourceTaxon=Sciurus%20vulgaris&targetTaxon=Fagus%20sylvatica",
+      "notes": "Documented eats interaction via GloBI."
+    },
+    {
+      "id": "int-12",
+      "source_species_id": "sciurus-vulgaris",
+      "target_species_id": "helianthus-annuus",
+      "target_organism_name": "Common Sunflower",
+      "interaction_type": "herbivory",
+      "evidence_source": "GloBI (Global Biotic Interactions)",
+      "source_url": "https://www.globalbioticinteractions.org/?interactionType=eats&sourceTaxon=Sciurus%20vulgaris&targetTaxon=Helianthus%20annuus",
+      "notes": "Documented eats interaction via GloBI."
+    },
+    {
+      "id": "int-13",
+      "source_species_id": "amanita-muscaria",
+      "target_species_id": "quercus-robur",
+      "target_organism_name": "English Oak",
+      "interaction_type": "host_parasite",
+      "evidence_source": "GloBI (Global Biotic Interactions)",
+      "source_url": "https://www.globalbioticinteractions.org/?interactionType=hasHost&sourceTaxon=Amanita%20muscaria&targetTaxon=Quercus%20robur",
+      "notes": "Documented hasHost interaction via GloBI."
+    },
+    {
+      "id": "int-14",
+      "source_species_id": "amanita-muscaria",
+      "target_species_id": "fagus-sylvatica",
+      "target_organism_name": "European Beech",
+      "interaction_type": "host_parasite",
+      "evidence_source": "GloBI (Global Biotic Interactions)",
+      "source_url": "https://www.globalbioticinteractions.org/?interactionType=hasHost&sourceTaxon=Amanita%20muscaria&targetTaxon=Fagus%20sylvatica",
+      "notes": "Documented hasHost interaction via GloBI."
+    },
+    {
+      "id": "int-15",
+      "source_species_id": "amanita-muscaria",
+      "target_species_id": "trifolium-pratense",
+      "target_organism_name": "Red Clover",
+      "interaction_type": "mutualism",
+      "evidence_source": "GloBI (Global Biotic Interactions)",
+      "source_url": "https://www.globalbioticinteractions.org/?interactionType=symbiontOf&sourceTaxon=Amanita%20muscaria&targetTaxon=Trifolium%20pratense",
+      "notes": "Documented symbiontOf interaction via GloBI."
+    },
+    {
+      "id": "int-16",
+      "source_species_id": "amanita-muscaria",
+      "target_species_id": "fagus-sylvatica",
+      "target_organism_name": "European Beech",
+      "interaction_type": "mutualism",
+      "evidence_source": "GloBI (Global Biotic Interactions)",
+      "source_url": "https://www.globalbioticinteractions.org/?interactionType=symbiontOf&sourceTaxon=Amanita%20muscaria&targetTaxon=Fagus%20sylvatica",
+      "notes": "Documented symbiontOf interaction via GloBI."
+    },
+    {
+      "id": "int-17",
+      "source_species_id": "amanita-muscaria",
+      "target_species_id": "quercus-robur",
+      "target_organism_name": "English Oak",
+      "interaction_type": "mutualism",
+      "evidence_source": "GloBI (Global Biotic Interactions)",
+      "source_url": "https://www.globalbioticinteractions.org/?interactionType=symbiontOf&sourceTaxon=Amanita%20muscaria&targetTaxon=Quercus%20robur",
+      "notes": "Documented symbiontOf interaction via GloBI."
+    },
+    {
+      "id": "int-18",
+      "source_species_id": "aratus-pisonii",
+      "target_species_id": "rhizophora-mangle",
+      "target_organism_name": "Red Mangrove",
+      "interaction_type": "herbivory",
+      "evidence_source": "GloBI (Global Biotic Interactions)",
+      "source_url": "https://www.globalbioticinteractions.org/?interactionType=eatenBy&sourceTaxon=Rhizophora%20mangle&targetTaxon=Aratus%20pisonii",
+      "notes": "Documented eatenBy interaction via GloBI."
+    },
+    {
+      "id": "int-19",
+      "source_species_id": "danaus-plexippus",
+      "target_species_id": "rhizophora-mangle",
+      "target_organism_name": "Red Mangrove",
+      "interaction_type": "pollination",
+      "evidence_source": "GloBI (Global Biotic Interactions)",
+      "source_url": "https://www.globalbioticinteractions.org/?interactionType=flowersVisitedBy&sourceTaxon=Rhizophora%20mangle&targetTaxon=Danaus%20plexippus",
+      "notes": "Documented flowersVisitedBy interaction via GloBI."
+    },
+    {
+      "id": "int-20",
+      "source_species_id": "apis-mellifera",
+      "target_species_id": "avicennia-germinans",
+      "target_organism_name": "Black Mangrove",
+      "interaction_type": "pollination",
+      "evidence_source": "GloBI (Global Biotic Interactions)",
+      "source_url": "https://www.globalbioticinteractions.org/?interactionType=pollinatedBy&sourceTaxon=Avicennia%20germinans&targetTaxon=Apis%20mellifera",
+      "notes": "Documented pollinatedBy interaction via GloBI."
+    },
+    {
+      "id": "int-21",
+      "source_species_id": "avicennia-germinans",
+      "target_species_id": "apis-mellifera",
+      "target_organism_name": "Western Honey Bee",
+      "interaction_type": "mutualism",
+      "evidence_source": "GloBI (Global Biotic Interactions)",
+      "source_url": "https://www.globalbioticinteractions.org/?interactionType=mutualistOf&sourceTaxon=Avicennia%20germinans&targetTaxon=Apis%20mellifera",
+      "notes": "Documented mutualistOf interaction via GloBI."
+    },
+    {
+      "id": "int-22",
+      "source_species_id": "apis-mellifera",
+      "target_species_id": "laguncularia-racemosa",
+      "target_organism_name": "White Mangrove",
+      "interaction_type": "pollination",
+      "evidence_source": "GloBI (Global Biotic Interactions)",
+      "source_url": "https://www.globalbioticinteractions.org/?interactionType=flowersVisitedBy&sourceTaxon=Laguncularia%20racemosa&targetTaxon=Apis%20mellifera",
+      "notes": "Documented flowersVisitedBy interaction via GloBI."
+    },
+    {
+      "id": "int-23",
+      "source_species_id": "eudocimus-albus",
+      "target_species_id": "aratus-pisonii",
+      "target_organism_name": "Mangrove Tree Crab",
+      "interaction_type": "herbivory",
+      "evidence_source": "GloBI (Global Biotic Interactions)",
+      "source_url": "https://www.globalbioticinteractions.org/?interactionType=eatenBy&sourceTaxon=Aratus%20pisonii&targetTaxon=Eudocimus%20albus",
+      "notes": "Documented eatenBy interaction via GloBI."
+    },
+    {
+      "id": "int-24",
+      "source_species_id": "pteropus-giganteus",
+      "target_species_id": "ficus-benghalensis",
+      "target_organism_name": "Banyan Fig",
+      "interaction_type": "herbivory",
+      "evidence_source": "GloBI (Global Biotic Interactions)",
+      "source_url": "https://www.globalbioticinteractions.org/?interactionType=eatenBy&sourceTaxon=Ficus%20benghalensis&targetTaxon=Pteropus%20giganteus",
+      "notes": "Documented eatenBy interaction via GloBI."
+    },
+    {
+      "id": "int-25",
+      "source_species_id": "pteropus-giganteus",
+      "target_species_id": "mangifera-indica",
+      "target_organism_name": "Mango Tree",
+      "interaction_type": "herbivory",
+      "evidence_source": "GloBI (Global Biotic Interactions)",
+      "source_url": "https://www.globalbioticinteractions.org/?interactionType=eats&sourceTaxon=Pteropus%20giganteus&targetTaxon=Mangifera%20indica",
+      "notes": "Documented eats interaction via GloBI."
+    },
+    {
+      "id": "int-26",
+      "source_species_id": "apis-cerana",
+      "target_species_id": "helianthus-annuus",
+      "target_organism_name": "Common Sunflower",
+      "interaction_type": "herbivory",
+      "evidence_source": "GloBI (Global Biotic Interactions)",
+      "source_url": "https://www.globalbioticinteractions.org/?interactionType=eats&sourceTaxon=Apis%20cerana&targetTaxon=Helianthus%20annuus",
+      "notes": "Documented eats interaction via GloBI."
+    },
+    {
+      "id": "int-27",
+      "source_species_id": "apis-cerana",
+      "target_species_id": "mangifera-indica",
+      "target_organism_name": "Mango Tree",
+      "interaction_type": "herbivory",
+      "evidence_source": "GloBI (Global Biotic Interactions)",
+      "source_url": "https://www.globalbioticinteractions.org/?interactionType=eats&sourceTaxon=Apis%20cerana&targetTaxon=Mangifera%20indica",
+      "notes": "Documented eats interaction via GloBI."
+    }
+  ]
+}
