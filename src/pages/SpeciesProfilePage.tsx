@@ -291,7 +291,7 @@ export function SpeciesProfilePage() {
                 {communities.map((c) => (
                   <Link
                     key={c.id}
-                    to={`/communities`}
+                    to={`/communities/${c.slug}`}
                     className="px-3 py-1.5 rounded-xl bg-[#EEF3EE] text-[#1B3B2B] hover:bg-[#DCE5DC] text-xs font-medium transition-colors"
                   >
                     {c.name}
