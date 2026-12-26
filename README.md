@@ -4,6 +4,8 @@
 
 Sylvan is a web-based social network and interactive biodiversity explorer for the botanical world. It combines a modern editorial social experience with real taxonomic records and documented ecological interactions.
 
+**Live Demo:** [https://sylvansocial.vercel.app](https://sylvansocial.vercel.app)
+
 ---
 
 ## Screenshots
