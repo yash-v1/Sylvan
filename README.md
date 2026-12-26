@@ -6,13 +6,46 @@ Sylvan is a web-based social network and interactive biodiversity explorer for t
 
 ---
 
-## Core Features
+## Screenshots
 
-- **Field Dispatches (`/`):** Curated anthropomorphic stories and ecological field notes, with collapsible scientific context, likes, comments, post creation, and bookmarking.
-- **Species Dossiers (`/species`, `/species/:slug`):** 26 species across flowering plants, trees, pollinators, birds, mammals, and fungi—featuring CC-licensed photography, taxonomy, habitat, distribution, conservation status, documented GloBI connections, and a personal Field Journal.
-- **Ecological Relationship Network (`/explore`):** Interactive **Cytoscape.js** graph of documented biological interactions (`Pollination`, `Herbivory`, `Seed Dispersal`, `Host / Parasite`, `Mutualism`) with 1-hop neighborhood highlighting, filtering, zoom/fullscreen controls, and *Surprise Me*.
-- **What If? Simulation (`/what-if`):** A 3-stage interactive experiment (**Select → Simulate → Discover**) that clones the ecological graph, removes a selected species, and calculates directly affected relationships, potentially affected organisms, and network connectivity changes.
-- **Habitat Communities (`/communities`, `/communities/:slug`):** Six biome-based communities (*Pollinator Networks*, *Mangrove Ecosystems*, *Western Ghats*, *Temperate Woodlands*, *Grassland Biodiversity*, *Medicinal Plants*) connecting resident species and dispatches.
+### Field Dispatches & Today's Discovery
+![Sylvan Field Dispatches](docs/screenshots/feed.jpg)
+
+### Ecological Relationship Network
+![Sylvan Ecological Network](docs/screenshots/explore.jpg)
+
+### What If? — Species Removal Simulation
+![Sylvan What If Simulation](docs/screenshots/what-if.jpg)
+
+### Biomes & Communities (Light Mode)
+![Sylvan Biomes and Communities](docs/screenshots/communities.jpg)
+
+### Species Dossiers (Light Mode)
+![Sylvan Species Dossiers](docs/screenshots/species.jpg)
+
+---
+
+## User Walkthrough
+
+Sylvan uses a **floating capsule navigation bar** at the bottom of the screen (you can dock it to the top using the `↑` / `↓` button, press `/` anywhere to search, or toggle Light/Dark mode in the top-right header).
+
+1. **Start on Field Dispatches (`/`)**
+   - Browse curated *Story Voice* captions and *Field Notes*—expand **Scientific context** on any post to read the underlying ecological facts, or click **Compose** to publish your own dispatch.
+   - Use the right rail to jump into **Today's Discovery** or launch **What If?**.
+
+2. **Inspect a Species Dossier (`/species` & `/species/:slug`)**
+   - Open **Species** (sprout icon) or click any organism name to view its photograph, ecological role, documented GloBI connections, and expandable **Taxonomic Classification**, **Distribution & Sources**, and personal **Field Journal**.
+
+3. **Explore the Ecological Network (`/explore`)**
+   - Open **Explore** (compass icon) to pan and zoom through the 26-species network.
+   - Click any node (or press **Surprise Me**) to highlight its 1-hop connections and open the side inspector. Use **Filters** to isolate interaction types (`Pollination`, `Herbivory`, `Seed Dispersal`, `Mutualism`).
+
+4. **Run a What If? Experiment (`/what-if`)**
+   - Open **What If** (flask icon), pick any species from the selector or graph, and click **Simulate**.
+   - Sylvan clones the graph, removes that node, highlights severed relationships in coral/dashed lines, and reports affected organisms and network connectivity changes.
+
+5. **Browse Biomes & Communities (`/communities`)**
+   - Open **Communities** (users icon) to explore six habitat biomes (*Pollinator Networks*, *Mangrove Ecosystems*, *Western Ghats*, *Temperate Woodlands*, *Grassland Biodiversity*, *Medicinal Plants*), join biomes, and view resident taxa.
 
 ---
 
@@ -41,7 +74,7 @@ Scientific records and imagery are sourced from open biodiversity platforms:
 ### 1. Clone & Install
 
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/yash-v1/Sylvan.git
 cd sylvan
 npm install
 ```
