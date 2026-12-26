@@ -6,7 +6,6 @@ import {
   Compass,
   FlaskConical,
   Home,
-  Leaf,
   Moon,
   Search,
   Sprout,
@@ -108,9 +107,11 @@ export function AppShell({ children }: AppShellProps) {
       <header className="sticky top-0 z-30 w-full bg-[var(--bg-glass)] backdrop-blur-md border-b border-[var(--border-hairline)]">
         <div className="max-w-[1280px] mx-auto px-5 sm:px-10 h-16 flex items-center justify-between gap-4">
           <NavLink to="/" className="flex items-center gap-2.5 group shrink-0">
-            <span className="w-8 h-8 rounded-lg bg-[var(--btn-primary-bg)] text-[var(--btn-primary-ink)] flex items-center justify-center transition-transform duration-200 group-hover:scale-105">
-              <Leaf className="w-4 h-4" />
-            </span>
+            <img
+              src={theme === 'dark' ? '/SylvanDark.svg' : '/SylvanLight.svg'}
+              alt="Sylvan logo"
+              className="w-9 h-9 rounded-lg object-cover border border-[var(--border-hairline)] transition-transform duration-200 group-hover:scale-105"
+            />
             <span className="font-editorial font-semibold tracking-tight text-2xl text-[var(--ink-primary)] leading-none">
               Sylvan
             </span>
