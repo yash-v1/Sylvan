@@ -22,29 +22,28 @@ interface EcologyGraphProps {
   removedNodeId?: string | null;
   removedEdgeIds?: Set<string>;
   heightClass?: string;
-  bare?: boolean;
 }
 
 const LIGHT_GROUP_COLORS: Record<OrganismGroup, string> = {
-  'Flowering Plant': '#122D25',
-  Tree: '#2C5E4A',
-  Pollinator: '#D9F36A',
-  Bird: '#7665C7',
-  Mammal: '#EF865D',
-  Fungus: '#A7C8B0',
-  Insect: '#C49334',
-  Other: '#536158',
+  'Flowering Plant': '#2E7D5B',
+  Tree: '#226146',
+  Pollinator: '#6549D8',
+  Bird: '#3B82A6',
+  Mammal: '#E76F51',
+  Fungus: '#D5AD38',
+  Insect: '#6549D8',
+  Other: '#747B74',
 };
 
 const DARK_GROUP_COLORS: Record<OrganismGroup, string> = {
-  'Flowering Plant': '#A7C8B0',
-  Tree: '#4E9A75',
-  Pollinator: '#D9F36A',
-  Bird: '#9B8DF2',
-  Mammal: '#EF865D',
-  Fungus: '#E9D8FD',
-  Insect: '#F6AD55',
-  Other: '#6C8C7B',
+  'Flowering Plant': '#34D399',
+  Tree: '#10B981',
+  Pollinator: '#A78BFA',
+  Bird: '#60A5FA',
+  Mammal: '#FF795B',
+  Fungus: '#E8C547',
+  Insect: '#A78BFA',
+  Other: '#B5B5B5',
 };
 
 const COSE_LAYOUT: cytoscape.CoseLayoutOptions = {
@@ -56,7 +55,7 @@ const COSE_LAYOUT: cytoscape.CoseLayoutOptions = {
   gravity: 0.2,
   nodeOverlap: 36,
   numIter: 1500,
-  padding: 80,
+  padding: 72,
 };
 
 export function EcologyGraph({
@@ -66,8 +65,7 @@ export function EcologyGraph({
   onSelectNode,
   removedNodeId = null,
   removedEdgeIds,
-  heightClass = 'h-[580px]',
-  bare = false,
+  heightClass = 'h-[calc(100vh-260px)] min-h-[560px]',
 }: EcologyGraphProps) {
   const { theme } = useTheme();
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -103,7 +101,7 @@ export function EcologyGraph({
           label: sp.common_name,
           scientific: sp.scientific_name,
           degree: degreeMap.get(sp.id) ?? 0,
-          color: groupColors[sp.organism_group] || (isDark ? '#A7C8B0' : '#122D25'),
+          color: groupColors[sp.organism_group] || (isDark ? '#8296FF' : '#536FE5'),
         },
       })),
       ...interactions
@@ -134,7 +132,7 @@ export function EcologyGraph({
           style: {
             'background-color': 'data(color)',
             label: 'data(label)',
-            color: isDark ? '#F3EFE5' : '#122D25',
+            color: isDark ? '#FFFFFF' : '#26372D',
             'font-size': '11px',
             'font-weight': 600,
             'font-family': 'DM Sans, sans-serif',
@@ -143,16 +141,16 @@ export function EcologyGraph({
             'text-max-width': '115px',
             'text-wrap': 'ellipsis',
             'min-zoomed-font-size': 8,
-            'text-background-color': isDark ? '#0A1713' : '#FAF7F0',
+            'text-background-color': isDark ? '#000000' : '#F5F2E9',
             'text-background-opacity': 0.92,
             'text-background-padding': '3px',
             'text-background-shape': 'roundrectangle',
             width: 'mapData(degree, 0, 8, 28, 52)',
             height: 'mapData(degree, 0, 8, 28, 52)',
             'border-width': 2.5,
-            'border-color': isDark ? '#0A1713' : '#F3EFE5',
+            'border-color': isDark ? '#000000' : '#F5F2E9',
             'transition-property': 'opacity, width, height, border-color, border-width',
-            'transition-duration': 200,
+            'transition-duration': 180,
           },
         },
         {
@@ -167,12 +165,12 @@ export function EcologyGraph({
             opacity: isDark ? 0.65 : 0.6,
             'font-size': '9px',
             'font-family': 'DM Sans, sans-serif',
-            color: isDark ? '#F3EFE5' : '#122D25',
-            'text-background-color': isDark ? '#0A1713' : '#FAF7F0',
+            color: isDark ? '#FFFFFF' : '#26372D',
+            'text-background-color': isDark ? '#000000' : '#F5F2E9',
             'text-background-opacity': 0.94,
             'text-background-padding': '2px',
             'transition-property': 'opacity, width, line-style',
-            'transition-duration': 200,
+            'transition-duration': 180,
           },
         },
         {
@@ -187,7 +185,7 @@ export function EcologyGraph({
             width: 56,
             height: 56,
             'border-width': 4,
-            'border-color': '#D9F36A',
+            'border-color': isDark ? '#52B788' : '#2D6A4F',
             'z-index': 20,
           },
         },
@@ -200,33 +198,35 @@ export function EcologyGraph({
         {
           selector: 'edge.dimmed',
           style: {
-            opacity: 0.07,
+            opacity: 0.08,
           },
         },
         {
           selector: 'edge.highlighted',
           style: {
-            width: 3.6,
+            width: 3.5,
             opacity: 1,
             label: 'data(label)',
+            'line-style': 'dashed',
+            'line-dash-pattern': [8, 4],
             'z-index': 15,
           },
         },
         {
           selector: 'node.removed-node',
           style: {
-            'background-color': '#EF865D',
-            'border-color': isDark ? '#10241E' : '#FAF7F0',
+            'background-color': '#D58C78',
+            'border-color': isDark ? '#20232B' : '#FFFFFF',
             'border-width': 4,
-            opacity: 0.45,
-            color: '#EF865D',
+            opacity: 0.5,
+            color: '#D58C78',
           },
         },
         {
           selector: 'edge.removed-edge',
           style: {
-            'line-color': '#EF865D',
-            'target-arrow-color': '#EF865D',
+            'line-color': '#D58C78',
+            'target-arrow-color': '#D58C78',
             'line-style': 'dashed',
             width: 3.2,
             opacity: 0.95,
@@ -301,6 +301,21 @@ export function EcologyGraph({
     });
   }, [selectedNodeId, removedNodeId, removedEdgeIds, showEdgeLabels, interactions]);
 
+  // Ecosystem Awakening: subtle travelling pulse on highlighted edges
+  useEffect(() => {
+    const cy = cyRef.current;
+    if (!cy || !selectedNodeId || removedNodeId) return;
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+
+    let offset = 0;
+    const timer = window.setInterval(() => {
+      offset = (offset - 1) % 24;
+      cy.edges('.highlighted').style('line-dash-offset', offset);
+    }, 65);
+
+    return () => window.clearInterval(timer);
+  }, [selectedNodeId, removedNodeId]);
+
   function handleZoom(factor: number) {
     const cy = cyRef.current;
     if (!cy) return;
@@ -311,7 +326,7 @@ export function EcologyGraph({
   }
 
   function handleFit() {
-    cyRef.current?.fit(undefined, 80);
+    cyRef.current?.fit(undefined, 72);
   }
 
   function handleRelayout() {
@@ -319,7 +334,7 @@ export function EcologyGraph({
       ?.layout({
         ...COSE_LAYOUT,
         animate: true,
-        animationDuration: 420,
+        animationDuration: 400,
       })
       .run();
   }
@@ -328,7 +343,7 @@ export function EcologyGraph({
     setIsFullscreen((v) => !v);
     setTimeout(() => {
       cyRef.current?.resize();
-      cyRef.current?.fit(undefined, 80);
+      cyRef.current?.fit(undefined, 72);
     }, 60);
   }
 
@@ -336,18 +351,16 @@ export function EcologyGraph({
     <div
       className={
         isFullscreen
-          ? 'fixed inset-3 z-50 bg-[var(--bg-canvas)] rounded-3xl border border-[var(--border-hairline)] shadow-2xl flex flex-col overflow-hidden'
-          : bare
-          ? 'relative w-full h-full overflow-hidden'
-          : 'relative bg-[var(--bg-surface)] rounded-3xl border border-[var(--border-hairline)] overflow-hidden'
+          ? 'fixed inset-4 z-50 bg-[var(--bg-canvas)] rounded-2xl border border-[var(--border-hairline)] shadow-2xl flex flex-col overflow-hidden'
+          : 'relative overflow-hidden'
       }
     >
-      {/* Floating Frosted Graph Controls */}
-      <div className="absolute top-4 right-4 z-10 flex items-center gap-1 bg-[var(--bg-glass)] backdrop-blur-xl border border-[var(--border-hairline)] rounded-full px-2 py-1 shadow-sm">
+      {/* Clean Graph Controls */}
+      <div className="absolute top-3.5 right-3.5 z-10 flex items-center gap-1 bg-[var(--bg-surface)] border border-[var(--border-hairline)] rounded-xl px-2 py-1 shadow-sm">
         <button
           type="button"
           onClick={() => handleZoom(1.22)}
-          className="p-1.5 rounded-full btn-tertiary"
+          className="p-1.5 rounded-lg btn-tertiary"
           title="Zoom in"
         >
           <ZoomIn className="w-3.5 h-3.5" />
@@ -355,7 +368,7 @@ export function EcologyGraph({
         <button
           type="button"
           onClick={() => handleZoom(0.8)}
-          className="p-1.5 rounded-full btn-tertiary"
+          className="p-1.5 rounded-lg btn-tertiary"
           title="Zoom out"
         >
           <ZoomOut className="w-3.5 h-3.5" />
@@ -363,15 +376,15 @@ export function EcologyGraph({
         <button
           type="button"
           onClick={handleFit}
-          className="p-1.5 rounded-full btn-tertiary"
-          title="Reset view (fit to screen)"
+          className="p-1.5 rounded-lg btn-tertiary"
+          title="Reset view"
         >
           <Scan className="w-3.5 h-3.5" />
         </button>
         <button
           type="button"
           onClick={handleRelayout}
-          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs btn-tertiary"
+          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs btn-tertiary"
           title="Re-distribute nodes"
         >
           <RefreshCw className="w-3.5 h-3.5" />
@@ -380,7 +393,7 @@ export function EcologyGraph({
         <button
           type="button"
           onClick={() => setShowEdgeLabels((v) => !v)}
-          className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs transition-colors ${
+          className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs transition-colors ${
             showEdgeLabels ? 'btn-primary' : 'btn-tertiary'
           }`}
           title="Toggle relationship labels"
@@ -391,7 +404,7 @@ export function EcologyGraph({
         <button
           type="button"
           onClick={toggleFullscreen}
-          className="p-1.5 rounded-full btn-tertiary"
+          className="p-1.5 rounded-lg btn-tertiary"
           title={isFullscreen ? 'Exit fullscreen' : 'Fullscreen'}
         >
           {isFullscreen ? <Minimize className="w-3.5 h-3.5" /> : <Maximize className="w-3.5 h-3.5" />}
@@ -399,7 +412,7 @@ export function EcologyGraph({
       </div>
 
       {/* Persistent Legend */}
-      <div className="hidden sm:flex absolute bottom-20 lg:bottom-5 left-4 z-10 flex-wrap items-center gap-x-3.5 gap-y-1 bg-[var(--bg-glass)] backdrop-blur-xl border border-[var(--border-hairline)] rounded-full px-4 py-2 font-mono-tech text-[10px] text-[var(--ink-secondary)]">
+      <div className="hidden sm:flex absolute bottom-3.5 left-3.5 z-10 flex-wrap items-center gap-x-3.5 gap-y-1 bg-[var(--bg-surface)]/95 border border-[var(--border-hairline)] rounded-xl px-3.5 py-2 font-mono-tech text-[10px] text-[var(--ink-secondary)] shadow-xs">
         <span className="inline-flex items-center gap-1.5">
           <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: groupColors['Flowering Plant'] }} /> Plants
         </span>
@@ -420,7 +433,7 @@ export function EcologyGraph({
       {/* Empty State Overlay */}
       {visibleEdges.length === 0 && (
         <div className="absolute inset-0 z-10 flex items-center justify-center pointer-events-none">
-          <div className="bg-[var(--bg-glass)] backdrop-blur-xl border border-[var(--border-hairline)] rounded-2xl px-6 py-4 text-center shadow-lg">
+          <div className="bg-[var(--bg-surface)] border border-[var(--border-hairline)] rounded-2xl px-6 py-4 text-center shadow-lg">
             <p className="font-editorial text-lg text-[var(--ink-primary)]">
               No interactions match this filter
             </p>

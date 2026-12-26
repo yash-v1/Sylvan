@@ -67,19 +67,18 @@ export function PostCard({
   }
 
   return (
-    <article className="py-6 border-b border-[var(--border-hairline)] last:border-b-0">
+    <article className="py-7 border-b border-[var(--border-hairline)] last:border-b-0">
       <div
         className={
           isStory
             ? 'space-y-4'
-            : 'grid grid-cols-1 sm:grid-cols-12 gap-5 items-start'
+            : 'grid grid-cols-1 sm:grid-cols-12 gap-6 items-start'
         }
       >
-        {/* For Ecological Notes: side-by-side botanical plate */}
         {!isStory && species.image_url && (
           <Link
             to={`/species/${species.slug}`}
-            className="sm:col-span-4 block overflow-hidden rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] group"
+            className="sm:col-span-4 block overflow-hidden rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-elevated)] group"
           >
             <img
               src={species.image_url}
@@ -91,7 +90,6 @@ export function PostCard({
         )}
 
         <div className={isStory ? 'space-y-4' : 'sm:col-span-8 space-y-3'}>
-          {/* Header Metadata */}
           <div className="flex items-center justify-between gap-3">
             <Link
               to={`/species/${species.slug}`}
@@ -109,10 +107,10 @@ export function PostCard({
             </Link>
 
             <span
-              className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-mono-tech text-[10px] uppercase tracking-wider shrink-0 border ${
+              className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md font-mono-tech text-[10px] uppercase tracking-wider shrink-0 border ${
                 isStory
                   ? 'border-[var(--accent-secondary)]/35 text-[var(--accent-secondary)] bg-[var(--accent-secondary)]/10'
-                  : 'border-[var(--accent-primary)]/30 text-[var(--accent-primary)] bg-[var(--accent-sage)]/45'
+                  : 'border-[var(--accent-primary)]/30 text-[var(--accent-primary)] bg-[var(--accent-primary)]/10'
               }`}
             >
               {isStory ? (
@@ -129,9 +127,8 @@ export function PostCard({
             </span>
           </div>
 
-          {/* Distinct Editorial Caption Treatment */}
           {isStory ? (
-            <blockquote className="pl-4 sm:pl-5 border-l-2 border-[var(--accent-secondary)]">
+            <blockquote className="pl-5 border-l-2 border-[var(--accent-secondary)]">
               <p className="font-editorial italic text-xl sm:text-2xl text-[var(--ink-primary)] leading-snug">
                 &ldquo;{post.caption}&rdquo;
               </p>
@@ -142,7 +139,6 @@ export function PostCard({
             </p>
           )}
 
-          {/* Collapsible Scientific Context + Source */}
           {post.scientific_fact && (
             <div className="pt-1">
               <div className="flex items-center justify-between gap-2">
@@ -178,15 +174,14 @@ export function PostCard({
             </div>
           )}
 
-          {/* Minimal Action Bar */}
           <div className="flex items-center gap-1 pt-1">
             <button
               type="button"
               onClick={() => onToggleLike(post.id)}
-              className={`inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-full transition-colors ${
+              className={`inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-lg transition-colors ${
                 post.liked_by_me
-                  ? 'text-[var(--accent-secondary)] bg-[var(--accent-secondary)]/10'
-                  : 'text-[var(--ink-secondary)] hover:bg-[var(--bg-subtle)]'
+                  ? 'text-[var(--accent-secondary)] bg-[var(--accent-secondary)]/12'
+                  : 'btn-tertiary'
               }`}
             >
               <Heart
@@ -202,7 +197,7 @@ export function PostCard({
             <button
               type="button"
               onClick={() => setShowComments((v) => !v)}
-              className="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-full text-[var(--ink-secondary)] hover:bg-[var(--bg-subtle)] transition-colors"
+              className="inline-flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-lg btn-tertiary"
             >
               <MessageCircle className="w-3.5 h-3.5" />
               <span className="font-mono-tech text-[11px]">{comments.length}</span>
@@ -211,28 +206,31 @@ export function PostCard({
             <button
               type="button"
               onClick={handleShare}
-              className="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-full text-[var(--ink-secondary)] hover:bg-[var(--bg-subtle)] transition-colors"
+              className="inline-flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-lg btn-tertiary"
               title="Copy species link"
             >
-              {copied ? <Check className="w-3.5 h-3.5 text-[var(--accent-primary)]" /> : <Share2 className="w-3.5 h-3.5" />}
+              {copied ? (
+                <Check className="w-3.5 h-3.5 text-[var(--accent-primary)]" />
+              ) : (
+                <Share2 className="w-3.5 h-3.5" />
+              )}
               <span>{copied ? 'Copied' : 'Share'}</span>
             </button>
 
             <button
               type="button"
               onClick={() => onToggleBookmark(post.id)}
-              className={`ml-auto p-1.5 rounded-full transition-colors ${
+              className={`ml-auto p-1.5 rounded-lg transition-colors ${
                 bookmarked
-                  ? 'text-[var(--accent-gold)] bg-[var(--accent-gold)]/15'
-                  : 'text-[var(--ink-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--ink-primary)]'
+                  ? 'text-[var(--accent-primary)] bg-[var(--accent-primary)]/12'
+                  : 'btn-tertiary'
               }`}
               aria-label="Bookmark dispatch"
             >
-              <Bookmark className={`w-3.5 h-3.5 ${bookmarked ? 'fill-[var(--accent-gold)]' : ''}`} />
+              <Bookmark className={`w-3.5 h-3.5 ${bookmarked ? 'fill-current' : ''}`} />
             </button>
           </div>
 
-          {/* Comments */}
           {showComments && (
             <div className="pt-3 space-y-2.5">
               {comments.length > 0 && (
@@ -257,12 +255,12 @@ export function PostCard({
                   value={commentText}
                   onChange={(e) => setCommentText(e.target.value)}
                   placeholder="Add an observation or reply…"
-                  className="flex-1 px-3.5 py-2 rounded-full bg-[var(--bg-surface)] border border-[var(--border-hairline)] text-xs text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:border-[var(--accent-primary)]"
+                  className="flex-1 px-3.5 py-2 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-hairline)] text-xs text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:border-[var(--accent-primary)]"
                 />
                 <button
                   type="submit"
                   disabled={!commentText.trim()}
-                  className="p-2 rounded-full btn-primary disabled:opacity-40"
+                  className="p-2 rounded-lg btn-primary"
                   aria-label="Post comment"
                 >
                   <Send className="w-3.5 h-3.5" />

@@ -1,5 +1,7 @@
+import { useEffect } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { AppShell } from './components/layout/AppShell';
+import { syncSocialFromSupabase } from './lib/socialStore';
 import { FeedPage } from './pages/FeedPage';
 import { ExplorePage } from './pages/ExplorePage';
 import { CommunitiesPage } from './pages/CommunitiesPage';
@@ -9,6 +11,10 @@ import { SpeciesDirectoryPage } from './pages/SpeciesDirectoryPage';
 import { SpeciesProfilePage } from './pages/SpeciesProfilePage';
 
 export default function App() {
+  useEffect(() => {
+    syncSocialFromSupabase();
+  }, []);
+
   return (
     <BrowserRouter>
       <AppShell>

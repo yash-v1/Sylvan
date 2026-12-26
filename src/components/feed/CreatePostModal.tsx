@@ -42,12 +42,12 @@ export function CreatePostModal({ onCreate }: CreatePostModalProps) {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="w-full py-3 px-4 rounded-xl bg-[var(--bg-surface)] border border-dashed border-[var(--border-strong)] flex items-center justify-between text-left hover:border-[var(--accent-primary)] transition-colors group"
+        className="w-full py-3.5 px-1 border-b border-[var(--border-hairline)] flex items-center justify-between text-left hover:border-[var(--accent-primary)] transition-colors group"
       >
-        <span className="text-xs text-[var(--ink-secondary)] group-hover:text-[var(--ink-primary)]">
+        <span className="text-sm text-[var(--ink-secondary)] group-hover:text-[var(--ink-primary)]">
           Log a new field note or species story…
         </span>
-        <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full btn-primary text-xs">
+        <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full btn-primary text-xs">
           <Feather className="w-3 h-3" />
           Compose
         </span>
@@ -58,16 +58,16 @@ export function CreatePostModal({ onCreate }: CreatePostModalProps) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="bg-[var(--bg-surface)] rounded-2xl border border-[var(--accent-primary)] p-5 space-y-4"
+      className="py-5 border-b border-[var(--accent-primary)] space-y-4"
     >
       <div className="flex items-center justify-between">
-        <h2 className="font-editorial text-lg font-medium text-[var(--ink-primary)]">
+        <h2 className="font-editorial text-xl font-medium text-[var(--ink-primary)]">
           New Field Dispatch
         </h2>
         <button
           type="button"
           onClick={() => setOpen(false)}
-          className="p-1 rounded-lg text-[var(--ink-muted)] hover:bg-[var(--bg-subtle)]"
+          className="p-1 rounded-full btn-tertiary"
         >
           <X className="w-4 h-4" />
         </button>
@@ -81,7 +81,7 @@ export function CreatePostModal({ onCreate }: CreatePostModalProps) {
           <select
             value={speciesId}
             onChange={(e) => setSpeciesId(e.target.value)}
-            className="w-full px-3 py-2 rounded-xl bg-[var(--bg-canvas)] border border-[var(--border-hairline)] text-xs text-[var(--ink-primary)]"
+            className="w-full px-3 py-2 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-hairline)] text-xs text-[var(--ink-primary)]"
           >
             {speciesList.map((s) => (
               <option key={s.id} value={s.id}>
@@ -98,7 +98,7 @@ export function CreatePostModal({ onCreate }: CreatePostModalProps) {
           <select
             value={postType}
             onChange={(e) => setPostType(e.target.value as PostType)}
-            className="w-full px-3 py-2 rounded-xl bg-[var(--bg-canvas)] border border-[var(--border-hairline)] text-xs text-[var(--ink-primary)]"
+            className="w-full px-3 py-2 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-hairline)] text-xs text-[var(--ink-primary)]"
           >
             <option value="anthropomorphic">Story Voice (Anthropomorphic)</option>
             <option value="educational">Field Note (Scientific)</option>
@@ -113,7 +113,7 @@ export function CreatePostModal({ onCreate }: CreatePostModalProps) {
           value={caption}
           onChange={(e) => setCaption(e.target.value)}
           placeholder="Write a story caption or ecological observation…"
-          className="w-full px-3.5 py-2.5 rounded-xl bg-[var(--bg-canvas)] border border-[var(--border-hairline)] text-sm text-[var(--ink-primary)] focus:outline-none focus:border-[var(--accent-primary)]"
+          className="w-full px-3.5 py-2.5 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-hairline)] text-sm text-[var(--ink-primary)] focus:outline-none focus:border-[var(--accent-primary)]"
         />
       </div>
 
@@ -123,7 +123,7 @@ export function CreatePostModal({ onCreate }: CreatePostModalProps) {
           value={scientificFact}
           onChange={(e) => setScientificFact(e.target.value)}
           placeholder="Optional: Add grounded scientific context…"
-          className="w-full px-3.5 py-2 rounded-xl bg-[var(--bg-canvas)] border border-[var(--border-hairline)] text-xs text-[var(--ink-primary)] focus:outline-none focus:border-[var(--accent-primary)]"
+          className="w-full px-3.5 py-2 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-hairline)] text-xs text-[var(--ink-primary)] focus:outline-none focus:border-[var(--accent-primary)]"
         />
       </div>
 

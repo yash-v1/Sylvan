@@ -56,13 +56,12 @@ export function WhatIfPage() {
   }
 
   return (
-    <div className="max-w-[1380px] mx-auto px-4 sm:px-8 pt-16 space-y-6">
-      {/* Cinematic Experiment Top Bar */}
+    <div className="space-y-8">
       <header className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-5 border-b border-[var(--border-hairline)]">
         <div>
-          <span className="inline-flex items-center gap-1.5 font-mono-tech text-[10px] uppercase tracking-widest text-[#EF865D] mb-1">
+          <span className="inline-flex items-center gap-1.5 font-mono-tech text-[10px] uppercase tracking-widest text-[var(--accent-secondary)] mb-1">
             <FlaskConical className="w-3.5 h-3.5" />
-            Ecological Experiment
+            Experimental Scientific Workspace
           </span>
           <h1 className="font-editorial text-4xl sm:text-5xl font-medium tracking-tight text-[var(--ink-primary)]">
             What If It Vanished?
@@ -77,12 +76,12 @@ export function WhatIfPage() {
           ].map((step) => (
             <span
               key={step.num}
-              className={`px-3.5 py-1.5 rounded-full transition-colors ${
+              className={`px-3 py-1 rounded-full transition-colors ${
                 currentStage === step.num
-                  ? 'bg-[#122D25] text-[#D9F36A]'
+                  ? 'btn-primary'
                   : currentStage > step.num
-                  ? 'bg-[#A7C8B0]/30 text-[var(--ink-primary)]'
-                  : 'bg-[var(--bg-surface)] border border-[var(--border-hairline)] text-[var(--ink-muted)]'
+                  ? 'bg-[var(--bg-elevated)] text-[var(--ink-primary)]'
+                  : 'text-[var(--ink-muted)]'
               }`}
             >
               {step.num}. {step.label}
@@ -91,11 +90,10 @@ export function WhatIfPage() {
         </div>
       </header>
 
-      {/* Split-Screen Experiment Stage */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <div className="lg:col-span-7 space-y-4">
-          {/* Selector Strip */}
-          <div className="bg-[var(--bg-surface)] rounded-full border border-[var(--border-hairline)] p-2 pl-3 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="lg:col-span-8 space-y-4">
+          {/* Floating Selector Bar */}
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pb-3 border-b border-[var(--border-hairline)]">
             <div className="flex items-center gap-2.5 flex-1 min-w-0">
               <SpeciesAvatar
                 src={selectedSpecies?.image_url ?? null}
@@ -106,7 +104,7 @@ export function WhatIfPage() {
                 aria-label="Select a species to simulate removal"
                 value={selectedId ?? ''}
                 onChange={(e) => handleSelectSpecies(e.target.value || null)}
-                className="flex-1 bg-transparent text-xs sm:text-sm text-[var(--ink-primary)] focus:outline-none truncate"
+                className="flex-1 bg-transparent text-sm text-[var(--ink-primary)] focus:outline-none truncate"
               >
                 <option value="" className="bg-[var(--bg-surface)]">
                   Choose an organism from the network…
@@ -124,12 +122,12 @@ export function WhatIfPage() {
               )}
             </div>
 
-            <div className="flex items-center gap-1.5 shrink-0">
+            <div className="flex items-center gap-2 shrink-0">
               <button
                 type="button"
                 disabled={!selectedId}
                 onClick={handleRunSimulation}
-                className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full btn-primary text-xs"
+                className="inline-flex items-center justify-center gap-1.5 px-5 py-2 rounded-full btn-primary text-xs"
               >
                 <Play className="w-3.5 h-3.5" />
                 Simulate
@@ -154,11 +152,11 @@ export function WhatIfPage() {
             onSelectNode={handleSelectSpecies}
             removedNodeId={simResult?.removedSpecies.id ?? null}
             removedEdgeIds={removedEdgeIds}
-            heightClass="h-[520px] lg:h-[600px]"
+            heightClass="h-[540px] lg:h-[620px]"
           />
         </div>
 
-        <div className="lg:col-span-5">
+        <div className="lg:col-span-4">
           <ImpactReportPanel
             selectedSpecies={selectedSpecies}
             result={simResult}

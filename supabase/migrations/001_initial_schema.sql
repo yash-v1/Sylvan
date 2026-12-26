@@ -1,4 +1,4 @@
--- BOTANICA Initial Schema
+-- Sylvan Initial Schema
 -- Separates scientific biodiversity records from fictional social-layer content.
 
 create extension if not exists "pgcrypto";
@@ -69,7 +69,7 @@ create table if not exists public.posts (
 create table if not exists public.comments (
   id uuid primary key default gen_random_uuid(),
   post_id uuid not null references public.posts(id) on delete cascade,
-  author_name text not null default 'Botanica Explorer',
+  author_name text not null default 'Sylvan Explorer',
   content text not null,
   created_at timestamptz not null default now()
 );
@@ -94,6 +94,12 @@ create index if not exists idx_interactions_source on public.interactions(source
 create index if not exists idx_interactions_target on public.interactions(target_species_id);
 create index if not exists idx_posts_species on public.posts(species_id);
 create index if not exists idx_comments_post on public.comments(post_id);
+
+-- Grants for Supabase API roles
+grant usage on schema public to anon, authenticated, service_role;
+grant all on all tables in schema public to service_role;
+grant select on all tables in schema public to anon, authenticated;
+grant insert, update, delete on public.posts, public.comments, public.likes, public.community_members to anon, authenticated;
 
 -- Row-Level Security (public read for MVP; anonymous session_id writes for social interactions)
 alter table public.species enable row level security;
