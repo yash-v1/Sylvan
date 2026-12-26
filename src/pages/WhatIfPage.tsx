@@ -1,10 +1,16 @@
 import { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { FlaskConical, Play, RotateCcw } from 'lucide-react';
-import { getAllInteractions, getAllSpecies, getSpeciesBySlug } from '../lib/data';
+import {
+  getAllInteractions,
+  getAllSpecies,
+  getInteractionsForSpecies,
+  getSpeciesBySlug,
+} from '../lib/data';
 import { simulateSpeciesRemoval, type WhatIfSimulationResult } from '../lib/graph';
 import { EcologyGraph } from '../components/graph/EcologyGraph';
 import { ImpactReportPanel } from '../components/whatif/ImpactReportPanel';
+import { SpeciesAvatar } from '../components/species/SpeciesAvatar';
 
 export function WhatIfPage() {
   const [params] = useSearchParams();
@@ -23,6 +29,11 @@ export function WhatIfPage() {
     [selectedId]
   );
 
+  const selectedConnectionCount = useMemo(
+    () => (selectedId ? getInteractionsForSpecies(selectedId).length : 0),
+    [selectedId]
+  );
+
   const removedEdgeIds = useMemo(() => {
     if (!simResult) return undefined;
     return new Set(simResult.affectedInteractions.map((e) => e.id));
@@ -37,8 +48,7 @@ export function WhatIfPage() {
 
   function handleRunSimulation() {
     if (!selectedId) return;
-    const result = simulateSpeciesRemoval(selectedId, allSpecies, allInteractions);
-    setSimResult(result);
+    setSimResult(simulateSpeciesRemoval(selectedId, allSpecies, allInteractions));
   }
 
   function handleReset() {
@@ -46,90 +56,97 @@ export function WhatIfPage() {
   }
 
   return (
-    <div className="space-y-5">
-      {/* Header & Controls */}
-      <div className="bg-white rounded-2xl border border-[#DCE5DC] p-5 sm:p-6 space-y-4">
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-          <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4EDE4] text-[#8C6239] text-xs font-medium mb-2">
-              <FlaskConical className="w-3.5 h-3.5" />
-              What If? — Species Removal Simulation
-            </div>
-            <h1 className="text-2xl font-semibold tracking-tight text-[#14281D]">
-              What If This Species Disappeared?
-            </h1>
-            <p className="text-sm text-[#5E7E67] mt-1">
-              Explore which documented ecological relationships and organisms are directly connected to a species.
-            </p>
-          </div>
-
-          {/* 3-Stage Pill Indicator */}
-          <div className="flex items-center gap-1.5 text-xs font-medium shrink-0">
-            {[
-              { num: 1, label: 'Select' },
-              { num: 2, label: 'Simulate' },
-              { num: 3, label: 'Impact Report' },
-            ].map((step) => (
-              <span
-                key={step.num}
-                className={`px-3 py-1.5 rounded-full transition-colors ${
-                  currentStage === step.num
-                    ? 'bg-[#1B3B2B] text-white'
-                    : currentStage > step.num
-                    ? 'bg-[#EEF3EE] text-[#1B3B2B]'
-                    : 'bg-[#F7F6F2] text-[#7D9484]'
-                }`}
-              >
-                {step.num}. {step.label}
-              </span>
-            ))}
-          </div>
+    <div className="max-w-[1380px] mx-auto px-4 sm:px-8 pt-16 space-y-6">
+      {/* Cinematic Experiment Top Bar */}
+      <header className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-5 border-b border-[var(--border-hairline)]">
+        <div>
+          <span className="inline-flex items-center gap-1.5 font-mono-tech text-[10px] uppercase tracking-widest text-[#EF865D] mb-1">
+            <FlaskConical className="w-3.5 h-3.5" />
+            Ecological Experiment
+          </span>
+          <h1 className="font-editorial text-4xl sm:text-5xl font-medium tracking-tight text-[var(--ink-primary)]">
+            What If It Vanished?
+          </h1>
         </div>
 
-        {/* Species Dropdown + Action Buttons */}
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-4 border-t border-[#EEF3EE]">
-          <select
-            aria-label="Select a species to simulate removal"
-            value={selectedId ?? ''}
-            onChange={(e) => handleSelectSpecies(e.target.value || null)}
-            className="flex-1 px-4 py-2.5 rounded-xl bg-[#F7F6F2] border border-[#DCE5DC] text-sm text-[#14281D] focus:outline-none focus:border-[#1B3B2B]"
-          >
-            <option value="">Choose a species from the network…</option>
-            {allSpecies.map((sp) => (
-              <option key={sp.id} value={sp.id}>
-                {sp.common_name} ({sp.scientific_name})
-              </option>
-            ))}
-          </select>
-
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              disabled={!selectedId}
-              onClick={handleRunSimulation}
-              className="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#1B3B2B] text-white hover:bg-[#254F3A] disabled:opacity-40 disabled:cursor-not-allowed text-sm font-medium transition-colors"
+        <div className="flex items-center gap-1.5 font-mono-tech text-[11px] shrink-0">
+          {[
+            { num: 1, label: 'Select' },
+            { num: 2, label: 'Simulate' },
+            { num: 3, label: 'Discover' },
+          ].map((step) => (
+            <span
+              key={step.num}
+              className={`px-3.5 py-1.5 rounded-full transition-colors ${
+                currentStage === step.num
+                  ? 'bg-[#122D25] text-[#D9F36A]'
+                  : currentStage > step.num
+                  ? 'bg-[#A7C8B0]/30 text-[var(--ink-primary)]'
+                  : 'bg-[var(--bg-surface)] border border-[var(--border-hairline)] text-[var(--ink-muted)]'
+              }`}
             >
-              <Play className="w-4 h-4" />
-              Run Simulation
-            </button>
+              {step.num}. {step.label}
+            </span>
+          ))}
+        </div>
+      </header>
 
-            {simResult && (
+      {/* Split-Screen Experiment Stage */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div className="lg:col-span-7 space-y-4">
+          {/* Selector Strip */}
+          <div className="bg-[var(--bg-surface)] rounded-full border border-[var(--border-hairline)] p-2 pl-3 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+            <div className="flex items-center gap-2.5 flex-1 min-w-0">
+              <SpeciesAvatar
+                src={selectedSpecies?.image_url ?? null}
+                alt={selectedSpecies?.common_name ?? 'Select organism'}
+                size="sm"
+              />
+              <select
+                aria-label="Select a species to simulate removal"
+                value={selectedId ?? ''}
+                onChange={(e) => handleSelectSpecies(e.target.value || null)}
+                className="flex-1 bg-transparent text-xs sm:text-sm text-[var(--ink-primary)] focus:outline-none truncate"
+              >
+                <option value="" className="bg-[var(--bg-surface)]">
+                  Choose an organism from the network…
+                </option>
+                {allSpecies.map((sp) => (
+                  <option key={sp.id} value={sp.id} className="bg-[var(--bg-surface)]">
+                    {sp.common_name} ({sp.scientific_name})
+                  </option>
+                ))}
+              </select>
+              {selectedSpecies && (
+                <span className="hidden md:inline font-mono-tech text-[10px] text-[var(--ink-muted)] shrink-0 pr-2">
+                  {selectedConnectionCount} links
+                </span>
+              )}
+            </div>
+
+            <div className="flex items-center gap-1.5 shrink-0">
               <button
                 type="button"
-                onClick={handleReset}
-                className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#EEF3EE] text-[#1B3B2B] hover:bg-[#DCE5DC] text-sm font-medium transition-colors"
+                disabled={!selectedId}
+                onClick={handleRunSimulation}
+                className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full btn-primary text-xs"
               >
-                <RotateCcw className="w-4 h-4" />
-                Reset
+                <Play className="w-3.5 h-3.5" />
+                Simulate
               </button>
-            )}
+              {simResult && (
+                <button
+                  type="button"
+                  onClick={handleReset}
+                  className="p-2 rounded-full btn-secondary"
+                  title="Reset simulation"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" />
+                </button>
+              )}
+            </div>
           </div>
-        </div>
-      </div>
 
-      {/* Graph + Impact Report */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
-        <div className="lg:col-span-2 space-y-2">
           <EcologyGraph
             species={allSpecies}
             interactions={allInteractions}
@@ -137,16 +154,11 @@ export function WhatIfPage() {
             onSelectNode={handleSelectSpecies}
             removedNodeId={simResult?.removedSpecies.id ?? null}
             removedEdgeIds={removedEdgeIds}
+            heightClass="h-[520px] lg:h-[600px]"
           />
-          {simResult && (
-            <p className="text-xs text-[#5E7E67] px-1">
-              <span className="inline-block w-2.5 h-2.5 rounded-full bg-red-600 mr-1.5 align-middle" />
-              Red node and dashed red edges mark the species and documented relationships removed from this simulation.
-            </p>
-          )}
         </div>
 
-        <div>
+        <div className="lg:col-span-5">
           <ImpactReportPanel
             selectedSpecies={selectedSpecies}
             result={simResult}

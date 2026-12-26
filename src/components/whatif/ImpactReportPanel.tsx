@@ -27,68 +27,73 @@ export function ImpactReportPanel({
 }: ImpactReportPanelProps) {
   if (!result) {
     return (
-      <div className="bg-white rounded-2xl border border-[#DCE5DC] p-6 space-y-4">
-        <div className="w-11 h-11 rounded-2xl bg-[#F4EDE4] text-[#8C6239] flex items-center justify-center">
+      <div className="bg-[var(--bg-glass)] backdrop-blur-2xl rounded-3xl border border-[var(--border-hairline)] p-6 space-y-5">
+        <div className="w-11 h-11 rounded-2xl bg-[#EF865D]/15 text-[#EF865D] flex items-center justify-center">
           <FlaskConical className="w-5 h-5" />
         </div>
 
         {selectedSpecies ? (
           <>
-            <div>
-              <span className="text-[11px] font-medium uppercase tracking-wider text-[#5E7E67]">
-                Ready to Simulate
-              </span>
-              <h2 className="text-lg font-semibold text-[#14281D] mt-0.5">
-                {selectedSpecies.common_name}
-              </h2>
-              <p className="text-xs italic text-[#5E7E67]">
-                {selectedSpecies.scientific_name}
-              </p>
+            <div className="flex items-center gap-3">
+              <SpeciesAvatar
+                src={selectedSpecies.image_url}
+                alt={selectedSpecies.common_name}
+                size="md"
+              />
+              <div className="min-w-0">
+                <span className="font-mono-tech text-[10px] uppercase tracking-widest text-[#EF865D] block">
+                  Stage 2: Ready
+                </span>
+                <h2 className="font-editorial text-2xl font-medium text-[var(--ink-primary)] truncate">
+                  {selectedSpecies.common_name}
+                </h2>
+                <p className="text-xs italic text-[var(--ink-secondary)] truncate">
+                  {selectedSpecies.scientific_name}
+                </p>
+              </div>
             </div>
-            <p className="text-xs text-[#395243] leading-relaxed">
-              Running this simulation creates a copy of the ecological network, removes{' '}
-              <strong>{selectedSpecies.common_name}</strong>, and calculates which documented GloBI relationships are directly severed.
+            <p className="text-xs text-[var(--ink-secondary)] leading-relaxed">
+              This experiment clones the ecological graph, removes{' '}
+              <strong className="text-[var(--ink-primary)]">{selectedSpecies.common_name}</strong>, and highlights all documented GloBI relationships directly severed.
             </p>
             <button
               type="button"
               onClick={onRunSimulation}
-              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-[#1B3B2B] text-white hover:bg-[#254F3A] text-sm font-medium transition-colors"
+              className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full btn-primary text-xs"
             >
               <FlaskConical className="w-4 h-4" />
               Run Removal Simulation
             </button>
           </>
         ) : (
-          <>
-            <div>
-              <h2 className="text-base font-semibold text-[#14281D]">
-                Stage 1: Select a Species
-              </h2>
-              <p className="text-xs text-[#5E7E67] mt-1 leading-relaxed">
-                Click any organism on the graph or choose one from the selector above to inspect what documented connections would be affected if it were removed from this network.
-              </p>
-            </div>
-          </>
+          <div>
+            <h2 className="font-editorial text-2xl font-medium text-[var(--ink-primary)]">
+              Stage 1: Select a Taxon
+            </h2>
+            <p className="text-xs text-[var(--ink-secondary)] mt-1.5 leading-relaxed">
+              Click any node in the network or pick an organism to explore which documented connections are affected if it were removed.
+            </p>
+          </div>
         )}
 
-        <div className="p-3 rounded-xl bg-[#F7F6F2] border border-[#EEF3EE] flex items-start gap-2.5">
-          <Info className="w-4 h-4 text-[#5E7E67] shrink-0 mt-0.5" />
-          <p className="text-[11px] text-[#5E7E67] leading-relaxed">
-            Graph-based exploration tool only. It visualizes documented interactions in this dataset and does not predict real-world population declines or ecosystem collapse.
+        <div className="p-3.5 rounded-2xl bg-[var(--bg-canvas)]/80 border border-[var(--border-hairline)] flex items-start gap-2.5">
+          <Info className="w-4 h-4 text-[var(--ink-muted)] shrink-0 mt-0.5" />
+          <p className="text-[11px] text-[var(--ink-secondary)] leading-relaxed">
+            Graph-based exploration tool only. Visualizes documented GloBI interactions and does not predict population declines or ecosystem collapse.
           </p>
         </div>
       </div>
     );
   }
 
-  const activeTypes = (Object.entries(result.affectedTypes) as Array<[InteractionType, number]>)
-    .filter(([, count]) => count > 0);
+  const activeTypes = (
+    Object.entries(result.affectedTypes) as Array<[InteractionType, number]>
+  ).filter(([, count]) => count > 0);
 
   const componentDelta = result.remainingComponents - result.baselineComponents;
 
   return (
-    <div className="bg-white rounded-2xl border border-[#DCE5DC] p-5 space-y-5">
-      {/* Header */}
+    <div className="bg-[var(--bg-glass)] backdrop-blur-2xl rounded-3xl border border-[var(--border-hairline)] p-6 space-y-5">
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-center gap-3 min-w-0">
           <SpeciesAvatar
@@ -97,13 +102,13 @@ export function ImpactReportPanel({
             size="md"
           />
           <div className="min-w-0">
-            <span className="inline-block text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200 mb-1">
-              Removed in Simulation
+            <span className="inline-block font-mono-tech text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#EF865D]/15 text-[#EF865D] border border-[#EF865D]/30 mb-1">
+              Removed Node
             </span>
-            <h2 className="text-base font-semibold text-[#14281D] truncate">
+            <h2 className="font-editorial text-2xl font-medium text-[var(--ink-primary)] truncate">
               {result.removedSpecies.common_name}
             </h2>
-            <p className="text-xs italic text-[#5E7E67] truncate">
+            <p className="text-xs italic text-[var(--ink-secondary)] truncate">
               {result.removedSpecies.scientific_name}
             </p>
           </div>
@@ -112,40 +117,40 @@ export function ImpactReportPanel({
         <button
           type="button"
           onClick={onReset}
-          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#EEF3EE] text-[#1B3B2B] hover:bg-[#DCE5DC] text-xs font-medium shrink-0 transition-colors"
+          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full btn-secondary text-xs shrink-0"
         >
           <RotateCcw className="w-3.5 h-3.5" />
           Reset
         </button>
       </div>
 
-      {/* Key Metrics */}
+      {/* Metrics */}
       <div className="grid grid-cols-2 gap-3">
-        <div className="p-3.5 rounded-xl bg-[#F7F6F2] border border-[#EEF3EE]">
-          <span className="text-[11px] text-[#5E7E67] block">
+        <div className="p-3.5 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-hairline)]">
+          <span className="text-[11px] text-[var(--ink-secondary)] block">
             Documented relationships affected
           </span>
-          <span className="text-2xl font-semibold text-[#14281D] mt-0.5 block">
+          <span className="font-editorial text-4xl font-medium text-[var(--ink-primary)] mt-1 block">
             {result.affectedInteractions.length}
           </span>
         </div>
-        <div className="p-3.5 rounded-xl bg-[#F7F6F2] border border-[#EEF3EE]">
-          <span className="text-[11px] text-[#5E7E67] block">
+        <div className="p-3.5 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-hairline)]">
+          <span className="text-[11px] text-[var(--ink-secondary)] block">
             Potentially affected organisms
           </span>
-          <span className="text-2xl font-semibold text-[#14281D] mt-0.5 block">
+          <span className="font-editorial text-4xl font-medium text-[var(--ink-primary)] mt-1 block">
             {result.affectedOrganisms.length}
           </span>
         </div>
       </div>
 
-      {/* Network Connectivity Impact */}
-      <div className="p-3.5 rounded-xl bg-[#F4EDE4]/70 border border-[#E5D5C0] space-y-1.5">
-        <div className="flex items-center gap-1.5 text-xs font-semibold text-[#8C6239]">
+      {/* Connectivity */}
+      <div className="p-3.5 rounded-2xl bg-[#7665C7]/12 border border-[#7665C7]/30 space-y-1.5">
+        <div className="flex items-center gap-1.5 font-mono-tech text-[10px] uppercase tracking-wider text-[#7665C7]">
           <GitBranch className="w-3.5 h-3.5" />
           Network Connectivity
         </div>
-        <p className="text-xs text-[#593D22] leading-relaxed">
+        <p className="text-xs text-[var(--ink-primary)] leading-relaxed">
           {componentDelta > 0 ? (
             <>
               Removing this node splits the remaining graph into{' '}
@@ -155,23 +160,22 @@ export function ImpactReportPanel({
           ) : (
             <>
               Remaining network stays in <strong>{result.remainingComponents}</strong>{' '}
-              connected {result.remainingComponents === 1 ? 'component' : 'components'} (no new splits).
+              connected {result.remainingComponents === 1 ? 'component' : 'components'}.
             </>
           )}
         </p>
         {result.newlyIsolatedSpecies.length > 0 && (
-          <p className="text-[11px] text-[#8C6239] pt-1">
-            <strong>Newly isolated in this graph:</strong>{' '}
+          <p className="text-[11px] text-[var(--ink-secondary)] pt-1">
+            <strong>Newly isolated:</strong>{' '}
             {result.newlyIsolatedSpecies.map((s) => s.common_name).join(', ')}
           </p>
         )}
       </div>
 
-      {/* Affected Interaction Types */}
       {activeTypes.length > 0 && (
         <div>
-          <h3 className="text-xs font-semibold uppercase tracking-wider text-[#5E7E67] mb-2">
-            Connections Removed from This Simulation
+          <h3 className="font-mono-tech text-[10px] uppercase tracking-widest text-[var(--ink-muted)] mb-2">
+            Connections Removed
           </h3>
           <div className="flex flex-wrap gap-1.5">
             {activeTypes.map(([type, count]) => {
@@ -189,17 +193,16 @@ export function ImpactReportPanel({
         </div>
       )}
 
-      {/* Potentially Affected Organisms + Source References */}
       <div>
-        <h3 className="text-xs font-semibold uppercase tracking-wider text-[#5E7E67] mb-2">
-          Potentially Affected Organisms &amp; Sources
+        <h3 className="font-mono-tech text-[10px] uppercase tracking-widest text-[var(--ink-muted)] mb-2">
+          Potentially Affected Organisms
         </h3>
         {result.affectedInteractions.length === 0 ? (
-          <p className="text-xs text-[#5E7E67]">
-            This species has no documented interactions in the current network subset.
+          <p className="text-xs text-[var(--ink-secondary)]">
+            No documented interactions in this network subset.
           </p>
         ) : (
-          <ul className="space-y-2 max-h-[240px] overflow-y-auto pr-1">
+          <ul className="space-y-2 max-h-[210px] overflow-y-auto pr-1">
             {result.affectedInteractions.map((edge) => {
               const meta = INTERACTION_LABELS[edge.interaction_type];
               const other = result.affectedOrganisms.find(
@@ -208,22 +211,22 @@ export function ImpactReportPanel({
               return (
                 <li
                   key={edge.id}
-                  className="p-2.5 rounded-xl bg-[#F7F6F2] border border-[#EEF3EE] flex items-center justify-between gap-2"
+                  className="p-2.5 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-hairline)] flex items-center justify-between gap-2"
                 >
                   <div className="min-w-0">
                     {other ? (
                       <Link
                         to={`/species/${other.slug}`}
-                        className="text-xs font-semibold text-[#14281D] hover:underline truncate block"
+                        className="text-xs font-semibold text-[var(--ink-primary)] hover:underline truncate block"
                       >
                         {other.common_name}
                       </Link>
                     ) : (
-                      <span className="text-xs font-semibold text-[#14281D] truncate block">
+                      <span className="text-xs font-semibold text-[var(--ink-primary)] truncate block">
                         {edge.target_organism_name}
                       </span>
                     )}
-                    <span className="text-[11px] text-[#5E7E67]">
+                    <span className="text-[11px] text-[var(--ink-secondary)]">
                       {meta.label} &bull; {edge.evidence_source}
                     </span>
                   </div>
@@ -231,8 +234,7 @@ export function ImpactReportPanel({
                     href={edge.source_url}
                     target="_blank"
                     rel="noreferrer"
-                    title="View source reference on GloBI"
-                    className="p-1.5 rounded-lg text-[#5E7E67] hover:text-[#14281D] hover:bg-white transition-colors shrink-0"
+                    className="p-1.5 rounded-lg text-[var(--ink-muted)] hover:text-[var(--ink-primary)] transition-colors shrink-0"
                   >
                     <ExternalLink className="w-3.5 h-3.5" />
                   </a>
@@ -243,11 +245,10 @@ export function ImpactReportPanel({
         )}
       </div>
 
-      {/* Scientific Caution Note */}
-      <div className="p-3 rounded-xl bg-[#F7F6F2] border border-[#EEF3EE] flex items-start gap-2">
-        <AlertTriangle className="w-4 h-4 text-[#8C6239] shrink-0 mt-0.5" />
-        <p className="text-[11px] text-[#5E7E67] leading-relaxed">
-          This simulation reflects documented graph connections only. Real ecosystems involve adaptive foraging, seasonal shifts, and unrecorded species not represented here.
+      <div className="p-3 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-hairline)] flex items-start gap-2">
+        <AlertTriangle className="w-4 h-4 text-[#EF865D] shrink-0 mt-0.5" />
+        <p className="text-[11px] text-[var(--ink-secondary)] leading-relaxed">
+          Reflects documented graph connections only—not a prediction of real-world extinction cascades.
         </p>
       </div>
     </div>

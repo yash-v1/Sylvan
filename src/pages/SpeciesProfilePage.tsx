@@ -1,13 +1,15 @@
+import { useState, type FormEvent } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
   ArrowLeft,
+  BookOpen,
   Compass,
   ExternalLink,
   FlaskConical,
   Globe2,
-  Leaf,
   MapPin,
   Network,
+  Plus,
   ShieldAlert,
   Users,
 } from 'lucide-react';
@@ -17,27 +19,33 @@ import {
   getSpeciesBySlug,
   INTERACTION_LABELS,
 } from '../lib/data';
+import {
+  addFieldNote,
+  loadFieldNotes,
+  type FieldNote,
+} from '../lib/socialStore';
 import { SpeciesAvatar } from '../components/species/SpeciesAvatar';
 
 export function SpeciesProfilePage() {
   const { slug } = useParams<{ slug: string }>();
   const species = slug ? getSpeciesBySlug(slug) : undefined;
+  const [noteText, setNoteText] = useState('');
+  const [notes, setNotes] = useState<FieldNote[]>(() =>
+    species ? loadFieldNotes(species.id) : []
+  );
 
   if (!species) {
     return (
-      <div className="bg-white rounded-2xl border border-[#DCE5DC] p-10 text-center space-y-3">
-        <h1 className="text-xl font-semibold text-[#14281D]">
-          Species Not Found
+      <div className="max-w-xl mx-auto pt-24 px-5 text-center space-y-3">
+        <h1 className="font-editorial text-3xl font-medium text-[var(--ink-primary)]">
+          Dossier Not Found
         </h1>
-        <p className="text-sm text-[#5E7E67]">
-          We couldn&apos;t find a profile matching &ldquo;{slug}&rdquo;.
-        </p>
         <Link
           to="/species"
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#1B3B2B] text-white text-sm font-medium"
+          className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-[#122D25] text-[#D9F36A] text-xs font-semibold"
         >
           <ArrowLeft className="w-4 h-4" />
-          Back to Profiles
+          Back to Archive
         </Link>
       </div>
     );
@@ -55,144 +63,117 @@ export function SpeciesProfilePage() {
     ['Genus', species.taxonomy.genus],
   ].filter(([, value]) => Boolean(value));
 
-  return (
-    <div className="space-y-6">
-      <div>
-        <Link
-          to="/species"
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-[#5E7E67] hover:text-[#14281D] transition-colors"
-        >
-          <ArrowLeft className="w-3.5 h-3.5" />
-          All Species Profiles
-        </Link>
-      </div>
+  function handleSaveNote(e: FormEvent) {
+    e.preventDefault();
+    if (!noteText.trim() || !species) return;
+    const created = addFieldNote(species.id, noteText);
+    setNotes((prev) => [created, ...prev]);
+    setNoteText('');
+  }
 
-      {/* Social-style Profile Header Card */}
-      <section className="bg-white rounded-2xl border border-[#DCE5DC] overflow-hidden">
-        <div className="h-28 sm:h-36 bg-gradient-to-r from-[#14281D] via-[#1B3B2B] to-[#345E45] relative">
-          <div className="absolute inset-0 opacity-15 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:18px_18px]" />
+  return (
+    <div className="space-y-12">
+      {/* Full-Bleed 50/50 Split-Screen Botanical Dossier Hero */}
+      <section className="grid grid-cols-1 lg:grid-cols-12 min-h-[56vh] border-b border-[var(--border-hairline)]">
+        <div className="lg:col-span-6 relative min-h-[320px] lg:min-h-[56vh] bg-[#122D25] overflow-hidden">
+          {species.image_url ? (
+            <img
+              src={species.image_url}
+              alt={species.common_name}
+              className="absolute inset-0 w-full h-full object-cover"
+            />
+          ) : (
+            <div className="w-full h-full flex items-center justify-center">
+              <SpeciesAvatar src={null} alt={species.common_name} size="xl" />
+            </div>
+          )}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/20" />
+          {species.image_attribution && (
+            <p className="absolute bottom-4 left-5 right-5 text-[10px] text-white/80">
+              {species.image_attribution}
+            </p>
+          )}
         </div>
 
-        <div className="px-6 pb-6">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 -mt-12 relative z-10">
-            <div className="flex items-end gap-4">
-              <SpeciesAvatar
-                src={species.image_url}
-                alt={species.common_name}
-                size="xl"
-                className="ring-4 ring-white shadow-sm"
-              />
-              <div className="pb-1">
-                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#EEF3EE] text-[#1B3B2B] text-xs font-medium mb-1">
-                  <Leaf className="w-3 h-3" />
-                  {species.organism_group}
+        <div className="lg:col-span-6 px-6 sm:px-12 py-12 lg:py-16 flex flex-col justify-between bg-[var(--bg-surface)]">
+          <div className="space-y-4">
+            <Link
+              to="/species"
+              className="inline-flex items-center gap-1.5 font-mono-tech text-[10px] uppercase tracking-widest text-[var(--ink-muted)] hover:text-[var(--ink-primary)]"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              Species Archive
+            </Link>
+
+            <div className="flex flex-wrap items-center gap-2 pt-2">
+              <span className="font-mono-tech text-[10px] uppercase tracking-widest px-3 py-1 rounded-full bg-[#122D25] text-[#D9F36A]">
+                {species.organism_group}
+              </span>
+              {species.gbif_taxon_key && (
+                <span className="font-mono-tech text-[10px] text-[var(--ink-muted)]">
+                  GBIF #{species.gbif_taxon_key}
                 </span>
-                <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#14281D]">
-                  {species.common_name}
-                </h1>
-                <p className="text-sm italic text-[#5E7E67]">
-                  {species.scientific_name}
-                </p>
-              </div>
+              )}
             </div>
 
-            <div className="flex flex-wrap gap-2">
-              <Link
-                to={`/explore?focus=${species.slug}`}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#EEF3EE] text-[#1B3B2B] hover:bg-[#DCE5DC] text-xs font-medium transition-colors"
-              >
-                <Compass className="w-3.5 h-3.5" />
-                View in Network
-              </Link>
-              <Link
-                to={`/what-if?species=${species.slug}`}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#1B3B2B] text-white hover:bg-[#254F3A] text-xs font-medium transition-colors"
-              >
-                <FlaskConical className="w-3.5 h-3.5" />
-                Simulate Removal
-              </Link>
-            </div>
+            <h1 className="font-editorial text-4xl sm:text-6xl font-medium tracking-tight text-[var(--ink-primary)] leading-[1.02]">
+              {species.common_name}
+            </h1>
+            <p className="font-editorial italic text-xl sm:text-2xl text-[var(--ink-secondary)]">
+              {species.scientific_name}
+            </p>
+
+            {species.ecological_role && (
+              <p className="text-sm text-[var(--ink-primary)] leading-relaxed pt-2 max-w-xl">
+                {species.ecological_role}
+              </p>
+            )}
+            {species.description && (
+              <p className="text-xs text-[var(--ink-secondary)] leading-relaxed max-w-xl">
+                {species.description}
+              </p>
+            )}
           </div>
 
-          {species.image_attribution && (
-            <p className="text-[11px] text-[#7D9484] mt-3">
-              Image: {species.image_attribution}
-            </p>
-          )}
-
-          {species.ecological_role && (
-            <p className="mt-4 text-sm text-[#263B2D] leading-relaxed">
-              {species.ecological_role}
-            </p>
-          )}
-
-          {species.description && (
-            <p className="mt-2 text-xs text-[#5E7E67] leading-relaxed">
-              {species.description}
-            </p>
-          )}
-
-          {/* Quick Stats Row */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-5 pt-5 border-t border-[#EEF3EE]">
-            <div className="flex items-start gap-2.5">
-              <MapPin className="w-4 h-4 text-[#5E7E67] mt-0.5 shrink-0" />
-              <div>
-                <span className="text-[11px] uppercase tracking-wider text-[#7D9484] font-medium block">
-                  Habitat
-                </span>
-                <span className="text-xs text-[#14281D]">
-                  {species.habitat || 'Unknown'}
-                </span>
-              </div>
-            </div>
-
-            <div className="flex items-start gap-2.5">
-              <Globe2 className="w-4 h-4 text-[#5E7E67] mt-0.5 shrink-0" />
-              <div>
-                <span className="text-[11px] uppercase tracking-wider text-[#7D9484] font-medium block">
-                  Distribution
-                </span>
-                <span className="text-xs text-[#14281D]">
-                  {species.distribution || 'Broadly distributed / Not specified in GBIF summary'}
-                </span>
-              </div>
-            </div>
-
-            <div className="flex items-start gap-2.5">
-              <ShieldAlert className="w-4 h-4 text-[#5E7E67] mt-0.5 shrink-0" />
-              <div>
-                <span className="text-[11px] uppercase tracking-wider text-[#7D9484] font-medium block">
-                  Conservation Status
-                </span>
-                <span className="text-xs text-[#14281D]">
-                  {species.conservation_status || 'Unknown'}
-                </span>
-              </div>
-            </div>
+          <div className="flex flex-wrap items-center gap-2.5 pt-8">
+            <Link
+              to={`/explore?focus=${species.slug}`}
+              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full btn-primary text-xs"
+            >
+              <Compass className="w-3.5 h-3.5" />
+              Trace in Ecology Lab
+            </Link>
+            <Link
+              to={`/what-if?species=${species.slug}`}
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full btn-secondary text-xs"
+            >
+              <FlaskConical className="w-3.5 h-3.5 text-[#EF865D]" />
+              Run What If?
+            </Link>
           </div>
         </div>
       </section>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Left 2 Columns: Documented Ecological Connections */}
-        <div className="lg:col-span-2 space-y-6">
-          <section className="bg-white rounded-2xl border border-[#DCE5DC] p-6">
-            <div className="flex items-center justify-between mb-4">
-              <div className="flex items-center gap-2">
-                <Network className="w-4 h-4 text-[#1B3B2B]" />
-                <h2 className="text-base font-semibold text-[#14281D]">
-                  Documented Ecological Connections ({connections.length})
-                </h2>
-              </div>
-              <span className="text-[11px] text-[#5E7E67]">Source: GloBI</span>
+      {/* Open Dossier Content */}
+      <div className="max-w-[1320px] mx-auto px-5 sm:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div className="lg:col-span-7 space-y-10">
+          <section className="space-y-4">
+            <div className="flex items-center justify-between pb-2 border-b border-[var(--border-hairline)]">
+              <h2 className="font-editorial text-3xl font-medium text-[var(--ink-primary)] flex items-center gap-2">
+                <Network className="w-5 h-5 text-[#7665C7]" />
+                Documented Connections ({connections.length})
+              </h2>
+              <span className="font-mono-tech text-[10px] uppercase tracking-widest text-[var(--ink-muted)]">
+                GloBI Verified
+              </span>
             </div>
 
             {connections.length === 0 ? (
-              <p className="text-sm text-[#5E7E67]">
+              <p className="text-xs text-[var(--ink-secondary)]">
                 No interactions within the current 26-species network were returned for this taxon.
               </p>
             ) : (
-              <ul className="divide-y divide-[#EEF3EE]">
+              <ul className="divide-y divide-[var(--border-hairline)]">
                 {connections.map(({ interaction, otherSpecies, direction }) => {
                   const meta = INTERACTION_LABELS[interaction.interaction_type];
                   return (
@@ -201,29 +182,25 @@ export function SpeciesProfilePage() {
                       className="py-3.5 first:pt-0 last:pb-0 flex items-center justify-between gap-3"
                     >
                       <div className="flex items-center gap-3 min-w-0">
-                        {otherSpecies ? (
-                          <SpeciesAvatar
-                            src={otherSpecies.image_url}
-                            alt={otherSpecies.common_name}
-                            size="sm"
-                          />
-                        ) : (
-                          <SpeciesAvatar src={null} alt={interaction.target_organism_name} size="sm" />
-                        )}
+                        <SpeciesAvatar
+                          src={otherSpecies?.image_url ?? null}
+                          alt={otherSpecies?.common_name ?? interaction.target_organism_name}
+                          size="sm"
+                        />
                         <div className="min-w-0">
                           {otherSpecies ? (
                             <Link
                               to={`/species/${otherSpecies.slug}`}
-                              className="text-sm font-medium text-[#14281D] hover:text-[#254F3A] hover:underline truncate block"
+                              className="text-sm font-semibold text-[var(--ink-primary)] hover:underline truncate block"
                             >
                               {otherSpecies.common_name}
                             </Link>
                           ) : (
-                            <span className="text-sm font-medium text-[#14281D] truncate block">
+                            <span className="text-sm font-semibold text-[var(--ink-primary)] truncate block">
                               {interaction.target_organism_name}
                             </span>
                           )}
-                          <span className="text-xs text-[#5E7E67] block truncate">
+                          <span className="text-xs italic text-[var(--ink-secondary)] block truncate">
                             {otherSpecies?.scientific_name} &bull;{' '}
                             {direction === 'outgoing' ? 'Acts on' : 'Connected from'}
                           </span>
@@ -240,8 +217,7 @@ export function SpeciesProfilePage() {
                           href={interaction.source_url}
                           target="_blank"
                           rel="noreferrer"
-                          title={`View evidence on ${interaction.evidence_source}`}
-                          className="p-1.5 rounded-lg text-[#5E7E67] hover:text-[#14281D] hover:bg-[#EEF3EE] transition-colors"
+                          className="p-1.5 rounded-lg text-[var(--ink-muted)] hover:text-[var(--ink-primary)] transition-colors"
                         >
                           <ExternalLink className="w-3.5 h-3.5" />
                         </a>
@@ -252,47 +228,115 @@ export function SpeciesProfilePage() {
               </ul>
             )}
           </section>
+
+          <section className="space-y-4 pt-4 border-t border-[var(--border-hairline)]">
+            <h2 className="font-editorial text-2xl font-medium text-[var(--ink-primary)] flex items-center gap-2">
+              <BookOpen className="w-4 h-4 text-[#EF865D]" />
+              Personal Field Journal
+            </h2>
+
+            <form onSubmit={handleSaveNote} className="flex gap-2">
+              <input
+                type="text"
+                value={noteText}
+                onChange={(e) => setNoteText(e.target.value)}
+                placeholder={`Record an observation for ${species.common_name}…`}
+                className="flex-1 px-4 py-2.5 rounded-full bg-[var(--bg-surface)] border border-[var(--border-hairline)] text-xs text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:border-[var(--accent-forest)]"
+              />
+              <button
+                type="submit"
+                disabled={!noteText.trim()}
+                className="inline-flex items-center gap-1 px-5 py-2.5 rounded-full btn-primary text-xs"
+              >
+                <Plus className="w-3.5 h-3.5" />
+                Save
+              </button>
+            </form>
+
+            {notes.length > 0 && (
+              <ul className="space-y-2">
+                {notes.map((n) => (
+                  <li
+                    key={n.id}
+                    className="p-3.5 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-hairline)] text-xs text-[var(--ink-primary)]"
+                  >
+                    <p>{n.text}</p>
+                    <span className="font-mono-tech text-[10px] text-[var(--ink-muted)] mt-1 block">
+                      {new Date(n.created_at).toLocaleDateString()}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
         </div>
 
-        {/* Right Column: Taxonomy, Communities & Sources */}
-        <div className="space-y-6">
-          <section className="bg-white rounded-2xl border border-[#DCE5DC] p-6">
-            <h2 className="text-sm font-semibold text-[#14281D] mb-3">
-              Taxonomic Classification
-            </h2>
+        <aside className="lg:col-span-5 lg:pl-8 lg:border-l lg:border-[var(--border-hairline)] space-y-7">
+          <section className="space-y-3 pb-6 border-b border-[var(--border-hairline)]">
+            <span className="font-mono-tech text-[10px] uppercase tracking-widest text-[var(--ink-muted)] block">
+              Ecological Metadata
+            </span>
+            <div className="space-y-3 text-xs">
+              <div className="flex items-start gap-2.5">
+                <MapPin className="w-4 h-4 text-[#EF865D] mt-0.5 shrink-0" />
+                <div>
+                  <span className="font-semibold text-[var(--ink-primary)] block">Habitat</span>
+                  <span className="text-[var(--ink-secondary)]">{species.habitat || 'Unknown'}</span>
+                </div>
+              </div>
+              <div className="flex items-start gap-2.5">
+                <Globe2 className="w-4 h-4 text-[#A7C8B0] mt-0.5 shrink-0" />
+                <div>
+                  <span className="font-semibold text-[var(--ink-primary)] block">Distribution</span>
+                  <span className="text-[var(--ink-secondary)]">
+                    {species.distribution || 'See GBIF occurrence records'}
+                  </span>
+                </div>
+              </div>
+              <div className="flex items-start gap-2.5">
+                <ShieldAlert className="w-4 h-4 text-[#D9F36A] mt-0.5 shrink-0" />
+                <div>
+                  <span className="font-semibold text-[var(--ink-primary)] block">Conservation Status</span>
+                  <span className="text-[var(--ink-secondary)]">
+                    {species.conservation_status || 'Unknown'}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section className="space-y-3 pb-6 border-b border-[var(--border-hairline)]">
+            <span className="font-mono-tech text-[10px] uppercase tracking-widest text-[var(--ink-muted)] block">
+              Taxonomic Ladder
+            </span>
             {taxonomyEntries.length === 0 ? (
-              <p className="text-xs text-[#5E7E67]">Unknown</p>
+              <p className="text-xs text-[var(--ink-secondary)]">Unknown</p>
             ) : (
-              <dl className="space-y-2 text-xs">
+              <dl className="divide-y divide-[var(--border-hairline)] text-xs">
                 {taxonomyEntries.map(([rank, val]) => (
-                  <div
-                    key={rank}
-                    className="flex items-center justify-between py-1 border-b border-[#F7F6F2] last:border-0"
-                  >
-                    <dt className="text-[#5E7E67]">{rank}</dt>
-                    <dd className="font-medium text-[#14281D]">{val}</dd>
+                  <div key={rank} className="flex items-center justify-between py-2">
+                    <dt className="text-[var(--ink-muted)]">{rank}</dt>
+                    <dd className="font-medium text-[var(--ink-primary)]">{val}</dd>
                   </div>
                 ))}
               </dl>
             )}
           </section>
 
-          <section className="bg-white rounded-2xl border border-[#DCE5DC] p-6">
-            <div className="flex items-center gap-2 mb-3">
-              <Users className="w-4 h-4 text-[#1B3B2B]" />
-              <h2 className="text-sm font-semibold text-[#14281D]">
-                Habitat Communities
-              </h2>
-            </div>
+          <section className="space-y-3 pb-6 border-b border-[var(--border-hairline)]">
+            <span className="font-mono-tech text-[10px] uppercase tracking-widest text-[var(--ink-muted)] flex items-center gap-1.5">
+              <Users className="w-3.5 h-3.5" />
+              Habitat Biomes
+            </span>
             {communities.length === 0 ? (
-              <p className="text-xs text-[#5E7E67]">Not assigned to a community yet.</p>
+              <p className="text-xs text-[var(--ink-secondary)]">Not assigned to a biome yet.</p>
             ) : (
               <div className="flex flex-wrap gap-2">
                 {communities.map((c) => (
                   <Link
                     key={c.id}
                     to={`/communities/${c.slug}`}
-                    className="px-3 py-1.5 rounded-xl bg-[#EEF3EE] text-[#1B3B2B] hover:bg-[#DCE5DC] text-xs font-medium transition-colors"
+                    className="px-3 py-1.5 rounded-full bg-[var(--bg-surface)] border border-[var(--border-hairline)] text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)] text-xs font-medium transition-colors"
                   >
                     {c.name}
                   </Link>
@@ -301,20 +345,19 @@ export function SpeciesProfilePage() {
             )}
           </section>
 
-          <section className="bg-white rounded-2xl border border-[#DCE5DC] p-6">
-            <h2 className="text-sm font-semibold text-[#14281D] mb-3">
-              Source References
-            </h2>
+          <section className="space-y-2">
+            <span className="font-mono-tech text-[10px] uppercase tracking-widest text-[var(--ink-muted)] block">
+              Primary Sources
+            </span>
             <ul className="space-y-2 text-xs">
               <li>
                 <a
                   href={species.source_url}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 text-[#1B3B2B] hover:underline font-medium"
+                  className="inline-flex items-center gap-1.5 text-[var(--ink-primary)] hover:underline font-medium"
                 >
                   GBIF Species Record
-                  {species.gbif_taxon_key ? ` (#${species.gbif_taxon_key})` : ''}
                   <ExternalLink className="w-3 h-3" />
                 </a>
               </li>
@@ -325,7 +368,7 @@ export function SpeciesProfilePage() {
                   )}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 text-[#1B3B2B] hover:underline font-medium"
+                  className="inline-flex items-center gap-1.5 text-[var(--ink-primary)] hover:underline font-medium"
                 >
                   GloBI Biotic Interactions
                   <ExternalLink className="w-3 h-3" />
@@ -333,7 +376,7 @@ export function SpeciesProfilePage() {
               </li>
             </ul>
           </section>
-        </div>
+        </aside>
       </div>
     </div>
   );

@@ -1,23 +1,164 @@
 @import "tailwindcss";
 
-@theme {
-  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --font-serif: "Instrument Serif", Georgia, serif;
+:root,
+[data-theme="light"] {
+  --bg-canvas: #F3EFE5;
+  --bg-surface: #FAF7F0;
+  --bg-glass: rgba(250, 247, 240, 0.82);
+  --bg-subtle: #E7E1D3;
+  --ink-primary: #122D25;
+  --ink-secondary: #425950;
+  --ink-muted: #70827A;
+  --accent-forest: #122D25;
+  --accent-lime: #D9F36A;
+  --accent-coral: #EF865D;
+  --accent-sage: #A7C8B0;
+  --accent-violet: #7665C7;
+  --border-hairline: rgba(18, 45, 37, 0.14);
+  --border-strong: rgba(18, 45, 37, 0.28);
+  --shadow-float: 0 20px 50px -12px rgba(18, 45, 37, 0.18);
 
-  --color-forest-900: #14281D;
-  --color-forest-800: #1B3B2B;
-  --color-forest-700: #254F3A;
-  --color-sage-500: #5E7E67;
-  --color-sage-200: #DCE5DC;
-  --color-sage-100: #EEF3EE;
-  --color-canvas: #F7F6F2;
-  --color-surface: #FFFFFF;
-  --color-earth-600: #8C6239;
-  --color-earth-100: #F4EDE4;
+  --btn-primary-bg: #122D25;
+  --btn-primary-ink: #D9F36A;
+  --btn-primary-hover: #1C4438;
+  --btn-secondary-bg: #FAF7F0;
+  --btn-secondary-ink: #122D25;
+  --btn-secondary-border: rgba(18, 45, 37, 0.25);
+  --btn-secondary-hover: #E7E1D3;
+}
+
+[data-theme="dark"] {
+  --bg-canvas: #0A1713;
+  --bg-surface: #10241E;
+  --bg-glass: rgba(16, 36, 30, 0.84);
+  --bg-subtle: #18352C;
+  --ink-primary: #F3EFE5;
+  --ink-secondary: #B4D2BC;
+  --ink-muted: #7D9E8C;
+  --accent-forest: #D9F36A;
+  --accent-lime: #D9F36A;
+  --accent-coral: #EF865D;
+  --accent-sage: #A7C8B0;
+  --accent-violet: #9B8DF2;
+  --border-hairline: rgba(167, 200, 176, 0.18);
+  --border-strong: rgba(167, 200, 176, 0.36);
+  --shadow-float: 0 24px 60px -12px rgba(0, 0, 0, 0.72);
+
+  --btn-primary-bg: #D9F36A;
+  --btn-primary-ink: #0A1713;
+  --btn-primary-hover: #E5FA87;
+  --btn-secondary-bg: #1A362D;
+  --btn-secondary-ink: #F3EFE5;
+  --btn-secondary-border: rgba(167, 200, 176, 0.38);
+  --btn-secondary-hover: #24493D;
 }
 
 body {
-  font-family: var(--font-sans);
-  background-color: var(--color-canvas);
-  color: var(--color-forest-900);
+  font-family: "DM Sans", system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  transition: background-color 220ms ease, color 220ms ease;
+  overflow-x: hidden;
+}
+
+/* Semantic Button Hierarchy (Light & Dark Mode Aware) */
+.btn-primary {
+  background-color: var(--btn-primary-bg);
+  color: var(--btn-primary-ink);
+  font-weight: 600;
+  transition: background-color 150ms ease, transform 120ms ease, opacity 150ms ease, box-shadow 150ms ease;
+}
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--btn-primary-hover);
+}
+.btn-primary:active:not(:disabled) {
+  transform: scale(0.97);
+}
+.btn-primary:focus-visible {
+  outline: 2px solid #D9F36A;
+  outline-offset: 2px;
+}
+.btn-primary:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background-color: var(--btn-secondary-bg);
+  color: var(--btn-secondary-ink);
+  border: 1px solid var(--btn-secondary-border);
+  font-weight: 500;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 120ms ease;
+}
+.btn-secondary:hover:not(:disabled) {
+  background-color: var(--btn-secondary-hover);
+  border-color: var(--border-strong);
+}
+.btn-secondary:active:not(:disabled) {
+  transform: scale(0.97);
+}
+.btn-secondary:focus-visible {
+  outline: 2px solid #D9F36A;
+  outline-offset: 2px;
+}
+
+.btn-tertiary {
+  color: var(--ink-secondary);
+  font-weight: 500;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+.btn-tertiary:hover:not(:disabled) {
+  background-color: var(--bg-subtle);
+  color: var(--ink-primary);
+}
+
+.font-editorial {
+  font-family: "Newsreader", Georgia, serif;
+}
+
+.font-mono-tech {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes pageReveal {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-page-in {
+  animation: pageReveal 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes heartPop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.32); }
+  100% { transform: scale(1); }
+}
+
+.animate-heart-pop {
+  animation: heartPop 260ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-page-in,
+  .animate-heart-pop {
+    animation: none;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
 }

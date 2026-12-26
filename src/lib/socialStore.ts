@@ -3,8 +3,10 @@ import type { Comment, Post } from '../types/botanica';
 
 const POSTS_KEY = 'botanica_posts_v1';
 const LIKES_KEY = 'botanica_likes_v1';
+const BOOKMARKS_KEY = 'botanica_bookmarks_v1';
 const COMMENTS_KEY = 'botanica_comments_v1';
 const MEMBERSHIPS_KEY = 'botanica_memberships_v1';
+const FIELD_NOTES_KEY = 'botanica_field_notes_v1';
 
 const INITIAL_COMMENTS: Comment[] = [
   {
@@ -63,7 +65,9 @@ export function loadPosts(): Post[] {
   });
 }
 
-export function createPost(input: Omit<Post, 'id' | 'created_at' | 'likes_count' | 'comments_count'>): Post {
+export function createPost(
+  input: Omit<Post, 'id' | 'created_at' | 'likes_count' | 'comments_count'>
+): Post {
   const existing = readJson<Post[]>(POSTS_KEY, INITIAL_POSTS);
   const newPost: Post = {
     ...input,
@@ -81,7 +85,6 @@ export function toggleLike(postId: string): boolean {
   let nowLiked = false;
   if (liked.has(postId)) {
     liked.delete(postId);
-    nowLiked = false;
   } else {
     liked.add(postId);
     nowLiked = true;
@@ -90,12 +93,31 @@ export function toggleLike(postId: string): boolean {
   return nowLiked;
 }
 
+export function loadBookmarks(): Set<string> {
+  return new Set(readJson<string[]>(BOOKMARKS_KEY, []));
+}
+
+export function toggleBookmark(postId: string): Set<string> {
+  const bookmarks = loadBookmarks();
+  if (bookmarks.has(postId)) {
+    bookmarks.delete(postId);
+  } else {
+    bookmarks.add(postId);
+  }
+  localStorage.setItem(BOOKMARKS_KEY, JSON.stringify(Array.from(bookmarks)));
+  return bookmarks;
+}
+
 export function loadComments(postId: string): Comment[] {
   const all = readJson<Comment[]>(COMMENTS_KEY, INITIAL_COMMENTS);
   return all.filter((c) => c.post_id === postId);
 }
 
-export function addComment(postId: string, content: string, authorName = 'Botanica Explorer'): Comment {
+export function addComment(
+  postId: string,
+  content: string,
+  authorName = 'Botanica Explorer'
+): Comment {
   const all = readJson<Comment[]>(COMMENTS_KEY, INITIAL_COMMENTS);
   const next: Comment = {
     id: `c-${crypto.randomUUID().slice(0, 8)}`,
@@ -121,4 +143,28 @@ export function toggleCommunityMembership(communityId: string): Set<string> {
   }
   localStorage.setItem(MEMBERSHIPS_KEY, JSON.stringify(Array.from(joined)));
   return joined;
+}
+
+export interface FieldNote {
+  id: string;
+  species_id: string;
+  text: string;
+  created_at: string;
+}
+
+export function loadFieldNotes(speciesId: string): FieldNote[] {
+  const all = readJson<FieldNote[]>(FIELD_NOTES_KEY, []);
+  return all.filter((n) => n.species_id === speciesId);
+}
+
+export function addFieldNote(speciesId: string, text: string): FieldNote {
+  const all = readJson<FieldNote[]>(FIELD_NOTES_KEY, []);
+  const note: FieldNote = {
+    id: `fn-${crypto.randomUUID().slice(0, 8)}`,
+    species_id: speciesId,
+    text: text.trim(),
+    created_at: new Date().toISOString(),
+  };
+  localStorage.setItem(FIELD_NOTES_KEY, JSON.stringify([note, ...all]));
+  return note;
 }

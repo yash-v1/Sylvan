@@ -1,10 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { ArrowRight, MapPin, Sprout } from 'lucide-react';
-import {
-  getInteractionsForSpecies,
-  searchSpecies,
-} from '../lib/data';
+import { ArrowUpRight, Sprout } from 'lucide-react';
+import { getInteractionsForSpecies, searchSpecies } from '../lib/data';
 import { SpeciesAvatar } from '../components/species/SpeciesAvatar';
 
 const GROUPS = [
@@ -28,106 +25,98 @@ export function SpeciesDirectoryPage() {
   );
 
   return (
-    <div className="space-y-6">
-      <div className="bg-white rounded-2xl border border-[#DCE5DC] p-6">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EEF3EE] text-[#1B3B2B] text-xs font-medium mb-2.5">
-              <Sprout className="w-3.5 h-3.5" />
-              Species Profiles ({results.length})
-            </div>
-            <h1 className="text-2xl font-semibold tracking-tight text-[#14281D]">
-              Botanical &amp; Ecological Profiles
-            </h1>
-            <p className="text-sm text-[#5E7E67] mt-1">
-              {initialQuery
-                ? `Filtered by "${initialQuery}". `
-                : 'Select any organism to view its taxonomy, habitat, and documented relationships.'}
-              {initialQuery && (
-                <button
-                  type="button"
-                  onClick={() => setParams({})}
-                  className="text-[#1B3B2B] underline font-medium ml-1"
-                >
-                  Clear search
-                </button>
-              )}
+    <div className="max-w-[1320px] mx-auto px-5 sm:px-10 pt-16 space-y-8">
+      <header className="pb-5 border-b border-[var(--border-hairline)] flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span className="inline-flex items-center gap-1.5 font-mono-tech text-[10px] uppercase tracking-widest text-[#EF865D] mb-1.5">
+            <Sprout className="w-3.5 h-3.5" />
+            Botanical Plates ({results.length})
+          </span>
+          <h1 className="font-editorial text-4xl sm:text-5xl font-medium tracking-tight text-[var(--ink-primary)]">
+            Species Dossiers
+          </h1>
+          {initialQuery && (
+            <p className="text-xs text-[var(--ink-secondary)] mt-1">
+              Filtered by &ldquo;{initialQuery}&rdquo;.{' '}
+              <button
+                type="button"
+                onClick={() => setParams({})}
+                className="underline font-medium text-[var(--ink-primary)]"
+              >
+                Clear
+              </button>
             </p>
-          </div>
+          )}
         </div>
 
-        {/* Group filter pills */}
-        <div className="flex flex-wrap gap-2 mt-5 pt-4 border-t border-[#EEF3EE]">
+        <div className="flex flex-wrap gap-1.5">
           {GROUPS.map((group) => (
             <button
               key={group}
               type="button"
               onClick={() => setSelectedGroup(group)}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors ${
+              className={`px-3.5 py-1.5 rounded-full text-xs transition-colors ${
                 selectedGroup === group
-                  ? 'bg-[#1B3B2B] text-white'
-                  : 'bg-[#EEF3EE] text-[#395243] hover:bg-[#DCE5DC]'
+                  ? 'btn-primary'
+                  : 'btn-secondary'
               }`}
             >
               {group}
             </button>
           ))}
         </div>
-      </div>
+      </header>
 
       {results.length === 0 ? (
-        <div className="bg-white rounded-2xl border border-[#DCE5DC] p-10 text-center">
-          <p className="text-sm font-medium text-[#14281D]">
-            No species matched your search.
+        <div className="py-16 text-center space-y-2">
+          <p className="font-editorial text-2xl text-[var(--ink-primary)]">
+            No matching specimens
           </p>
-          <p className="text-xs text-[#5E7E67] mt-1">
-            Try searching by common name (e.g. Sunflower), scientific name (e.g. Quercus robur), or habitat.
+          <p className="text-xs text-[var(--ink-secondary)]">
+            Try searching by common name, Latin binomial, or habitat.
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        /* Tall Image-First Botanical Plates */
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
           {results.map((sp) => {
             const connections = getInteractionsForSpecies(sp.id).length;
             return (
               <Link
                 key={sp.id}
                 to={`/species/${sp.slug}`}
-                className="group bg-white rounded-2xl border border-[#DCE5DC] overflow-hidden hover:border-[#5E7E67] hover:shadow-sm transition-all flex flex-col"
+                className="group relative h-80 rounded-3xl overflow-hidden border border-[var(--border-hairline)] bg-[#122D25] flex flex-col justify-end"
               >
-                <div className="p-5 flex items-start gap-4">
-                  <SpeciesAvatar
+                {sp.image_url ? (
+                  <img
                     src={sp.image_url}
                     alt={sp.common_name}
-                    size="lg"
+                    className="absolute inset-0 w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-700"
+                    loading="lazy"
                   />
-                  <div className="min-w-0 flex-1">
-                    <span className="inline-block text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-[#EEF3EE] text-[#1B3B2B] mb-1.5">
+                ) : (
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <SpeciesAvatar src={null} alt={sp.common_name} size="xl" />
+                  </div>
+                )}
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0A1713] via-[#0A1713]/35 to-transparent" />
+
+                <div className="relative z-10 p-5 space-y-1.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono-tech text-[10px] uppercase tracking-widest text-[#D9F36A]">
                       {sp.organism_group}
                     </span>
-                    <h2 className="text-base font-semibold text-[#14281D] truncate group-hover:text-[#254F3A]">
-                      {sp.common_name}
-                    </h2>
-                    <p className="text-xs italic text-[#5E7E67] truncate">
-                      {sp.scientific_name}
-                    </p>
+                    <span className="font-mono-tech text-[10px] text-white/80 inline-flex items-center gap-0.5">
+                      {connections} links
+                      <ArrowUpRight className="w-3 h-3" />
+                    </span>
                   </div>
-                </div>
-
-                <div className="px-5 pb-4 flex-1">
-                  <p className="text-xs text-[#395243] line-clamp-2 leading-relaxed">
-                    {sp.ecological_role || sp.description || 'Documented member of the BOTANICA ecological network.'}
+                  <h2 className="font-editorial text-2xl font-medium text-[#F3EFE5] leading-tight group-hover:underline">
+                    {sp.common_name}
+                  </h2>
+                  <p className="text-xs italic text-[#A7C8B0] truncate">
+                    {sp.scientific_name}
                   </p>
-                </div>
-
-                <div className="px-5 py-3 bg-[#F7F6F2]/70 border-t border-[#EEF3EE] flex items-center justify-between text-xs text-[#5E7E67]">
-                  <span className="inline-flex items-center gap-1 truncate max-w-[65%]">
-                    <MapPin className="w-3.5 h-3.5 shrink-0" />
-                    <span className="truncate">{sp.habitat || 'Various habitats'}</span>
-                  </span>
-                  <span className="inline-flex items-center gap-1 font-medium text-[#1B3B2B]">
-                    {connections} {connections === 1 ? 'link' : 'links'}
-                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
-                  </span>
                 </div>
               </Link>
             );
